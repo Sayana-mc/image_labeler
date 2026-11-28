@@ -95,8 +95,8 @@ export const LabelItemView: React.FC<LabelItemViewProps> = ({
               line.style === 'dashed'
                 ? '5,3'
                 : line.style === 'dotted'
-                ? '2,3'
-                : undefined;
+                  ? '2,3'
+                  : undefined;
 
             // Arrowhead at target point
             const lastPoint = points[points.length - 1];
@@ -222,12 +222,11 @@ export const LabelItemView: React.FC<LabelItemViewProps> = ({
         id={`label-elem-${label.id}`}
         onMouseDown={(e) => onMouseDown(e, label.id)}
         onDoubleClick={handleDoubleClick}
-        className={`absolute cursor-move select-none transition-shadow ${
-          isSelected
-            ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 shadow-lg shadow-sky-500/30'
-            : isTransparent
-            ? 'hover:ring-1 hover:ring-sky-400/50 rounded'
-            : 'hover:ring-1 hover:ring-slate-400 shadow-md'
+        className={`absolute cursor-move select-none transition-shadow ${isSelected
+              ? 'ring-2 ring-sky-500 ring-offset-2 ring-offset-sky-500/20 shadow-lg shadow-sky-500/30'
+              : isTransparent
+                  ? 'hover:ring-1 hover:ring-sky-500/70 hover:bg-sky-500/10 rounded'
+                  : 'hover:ring-1 hover:ring-slate-400 shadow-md'
         }`}
         style={{
           left: `${label.x}px`,
@@ -236,7 +235,11 @@ export const LabelItemView: React.FC<LabelItemViewProps> = ({
           transformOrigin: 'center center',
           zIndex: isSelected ? 50 : label.zIndex,
           borderRadius: `${label.borderRadius}px`,
-          backgroundColor: label.backgroundColor,
+          backgroundColor: isTransparent
+            ? isSelected
+              ? 'rgba(56, 189, 248, 0.16)'
+              : 'transparent'
+            : label.backgroundColor,
           borderColor: isTransparent ? 'transparent' : label.borderColor,
           borderWidth: isTransparent ? 0 : `${label.borderWidth}px`,
           borderStyle: !isTransparent && label.borderWidth > 0 ? 'solid' : 'none',

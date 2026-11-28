@@ -350,8 +350,16 @@ export const App: React.FC = () => {
     layout: 'grid' | 'column' | 'center' = 'grid',
     styleOptions?: Partial<LabelItem>
   ) => {
-    const startX = 60;
-    const startY = 80;
+    const canvasW = Math.max(window.innerWidth - 360, 320);
+    const canvasH = Math.max(window.innerHeight - 56, 300);
+    const viewCenterX = (canvasW / 2 - zoom.panX) / Math.max(zoom.scale, 0.1);
+    const viewCenterY = (canvasH / 2 - zoom.panY) / Math.max(zoom.scale, 0.1);
+
+    const safeCenterX = Math.max(40, Math.min(Math.max(imageWidth - 140, 40), viewCenterX));
+    const safeCenterY = Math.max(40, Math.min(Math.max(imageHeight - 60, 40), viewCenterY));
+
+    const startX = Math.max(40, Math.min(Math.max(imageWidth - 260, 40), safeCenterX - 160));
+    const startY = Math.max(40, Math.min(Math.max(imageHeight - 140, 40), safeCenterY - 70));
     const colWidth = 190;
     const rowHeight = 55;
 
@@ -368,8 +376,8 @@ export const App: React.FC = () => {
         x = startX;
         y = startY + idx * rowHeight;
       } else {
-        x = imageWidth / 2 - 60 + (idx % 2) * 20;
-        y = imageHeight / 2 - 30 + idx * 35;
+        x = safeCenterX - 45 + (idx % 2) * 20;
+        y = safeCenterY - 18 + idx * 38;
       }
 
       return {
@@ -377,7 +385,7 @@ export const App: React.FC = () => {
         text,
         x: Math.round(x),
         y: Math.round(y),
-        fontSize: 14,
+        fontSize: 18,
         fontFamily: 'Inter, sans-serif',
         textColor: '#0f172a',
         backgroundColor: 'transparent',
@@ -731,11 +739,10 @@ export const App: React.FC = () => {
           <div className="flex border-b border-slate-800 bg-slate-900/50 p-1 gap-1">
             <button
               onClick={() => setActiveTab('batch')}
-              className={`flex-1 py-1.5 text-xs font-medium rounded flex items-center justify-center gap-1.5 transition-colors ${
-                activeTab === 'batch'
+              className={`flex-1 py-1.5 text-xs font-medium rounded flex items-center justify-center gap-1.5 transition-colors ${activeTab === 'batch'
                   ? 'bg-sky-600 text-white font-semibold'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-              }`}
+                }`}
             >
               <Sliders className="w-3.5 h-3.5" />
               <span>Batch Edit</span>
@@ -748,11 +755,10 @@ export const App: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('import')}
-              className={`flex-1 py-1.5 text-xs font-medium rounded flex items-center justify-center gap-1.5 transition-colors ${
-                activeTab === 'import'
+              className={`flex-1 py-1.5 text-xs font-medium rounded flex items-center justify-center gap-1.5 transition-colors ${activeTab === 'import'
                   ? 'bg-sky-600 text-white font-semibold'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-              }`}
+                }`}
             >
               <ListPlus className="w-3.5 h-3.5" />
               <span>Add Labels</span>
@@ -760,11 +766,10 @@ export const App: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('list')}
-              className={`flex-1 py-1.5 text-xs font-medium rounded flex items-center justify-center gap-1.5 transition-colors ${
-                activeTab === 'list'
+              className={`flex-1 py-1.5 text-xs font-medium rounded flex items-center justify-center gap-1.5 transition-colors ${activeTab === 'list'
                   ? 'bg-sky-600 text-white font-semibold'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-              }`}
+                }`}
             >
               <List className="w-3.5 h-3.5" />
               <span>Labels</span>
