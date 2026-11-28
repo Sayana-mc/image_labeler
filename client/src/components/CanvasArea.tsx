@@ -46,6 +46,20 @@ function strokeToSvgPath(points: { x: number; y: number }[]): string {
   return path;
 }
 
+function distToSegmentSq(
+  p: { x: number; y: number },
+  v: { x: number; y: number },
+  w: { x: number; y: number }
+): number {
+  const l2 = (v.x - w.x) ** 2 + (v.y - w.y) ** 2;
+  if (l2 === 0) return (p.x - v.x) ** 2 + (p.y - v.y) ** 2;
+  let t = ((p.x - v.x) * (w.x - v.x) + (p.y - v.y) * (w.y - v.y)) / l2;
+  t = Math.max(0, Math.min(1, t));
+  const projX = v.x + t * (w.x - v.x);
+  const projY = v.y + t * (w.y - v.y);
+  return (p.x - projX) ** 2 + (p.y - projY) ** 2;
+}
+
 export const CanvasArea: React.FC<CanvasAreaProps> = ({
   imageUrl,
   imageWidth,
@@ -105,9 +119,24 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
   const rotatingLabelIdRef = useRef<string | null>(null);
   const rotatingCenterRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
+  // Resize dragging state
+  const resizingRef = useRef<{
+    labelId: string;
+    corner: 'se' | 'sw' | 'ne' | 'nw';
+    startMouseClientX: number;
+    startMouseClientY: number;
+    startFontSize: number;
+    startX: number;
+    startY: number;
+    startWidth: number;
+    startHeight: number;
+    rotation: number;
+  } | null>(null);
+
   // Live painting brush stroke state
   const [currentStroke, setCurrentStroke] = useState<DrawingStroke | null>(null);
   const isDrawingRef = useRef(false);
+  const eraserActionRef = useRef<'strokes' | 'whiteout' | null>(null);
   const currentStrokeRef = useRef<DrawingStroke | null>(null);
   const strokesRef = useRef<DrawingStroke[]>(strokes);
   useEffect(() => {
@@ -204,22 +233,38 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
     };
   };
 
-  // Erase strokes that intersect (x, y) with radius
-  const eraseStrokesAt = (coords: { x: number; y: number }, radius: number) => {
-    if (!onStrokesChange || strokes.length === 0) return;
-    const filtered = strokes.filter((stroke) => {
-      // Check if any point in stroke is within radius
-      const hit = stroke.points.some((p) => {
-        const dx = p.x - coords.x;
-        const dy = p.y - coords.y;
-        return dx * dx + dy * dy <= (radius + stroke.size / 2) * (radius + stroke.size / 2);
-      });
-      return !hit;
+  // Erase painted strokes that intersect (x, y) with radius; returns true if any stroke was erased
+  const eraseStrokesAt = (coords: { x: number; y: number }, radius: number): boolean => {
+    const currentStrokes = strokesRef.current;
+    if (!onStrokesChange || currentStrokes.length === 0) return false;
+
+    const filtered = currentStrokes.filter((stroke) => {
+      // Keep white-out eraser strokes intact while erasing painted brush strokes
+      if (stroke.mode === 'eraser') return true;
+      const pts = stroke.points;
+      if (!pts || pts.length === 0) return true;
+
+      const hitRadiusSq = (radius + stroke.size / 2) ** 2;
+      if (pts.length === 1) {
+        const dx = pts[0].x - coords.x;
+        const dy = pts[0].y - coords.y;
+        return dx * dx + dy * dy > hitRadiusSq;
+      }
+
+      for (let i = 0; i < pts.length - 1; i++) {
+        if (distToSegmentSq(coords, pts[i], pts[i + 1]) <= hitRadiusSq) {
+          return false;
+        }
+      }
+      return true;
     });
 
-    if (filtered.length !== strokes.length) {
+    if (filtered.length !== currentStrokes.length) {
+      strokesRef.current = filtered;
       onStrokesChange(filtered);
+      return true;
     }
+    return false;
   };
 
   // Background mousedown: Pan, Brush Paint, Eraser, or Marquee Select
@@ -251,10 +296,26 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
       return;
     }
 
-    // Eraser Tool: Erase strokes under mouse
+    // Eraser Tool: Erase brush strokes under mouse, or white-out diagram area
     if (activeTool === 'eraser') {
       isDrawingRef.current = true;
-      eraseStrokesAt(coords, brushSize / 2);
+      const hitBrushStroke = eraseStrokesAt(coords, brushSize / 2);
+      if (hitBrushStroke) {
+        eraserActionRef.current = 'strokes';
+      } else {
+        eraserActionRef.current = 'whiteout';
+        const initialPoint = { x: Math.round(coords.x), y: Math.round(coords.y) };
+        const newStroke: DrawingStroke = {
+          id: `stroke-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+          points: [initialPoint],
+          color: '#ffffff',
+          size: brushSize,
+          opacity: 1,
+          mode: 'eraser',
+        };
+        currentStrokeRef.current = newStroke;
+        setCurrentStroke(newStroke);
+      }
       return;
     }
 
@@ -410,6 +471,38 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
     };
   };
 
+  // Resize Handle
+  const handleResizeMouseDown = (
+    e: React.MouseEvent,
+    labelId: string,
+    corner: 'se' | 'sw' | 'ne' | 'nw'
+  ) => {
+    e.stopPropagation();
+    if (e.button !== 0) return;
+    const target = labels.find((l) => l.id === labelId);
+    if (!target) return;
+
+    const elem = document.getElementById(`label-elem-${labelId}`);
+    const lines = target.text.split(/\r?\n/);
+    const maxLineLen = Math.max(...lines.map((s) => s.length), 1);
+    const estWidth = Math.max(maxLineLen * target.fontSize * 0.65, 30) + target.padding * 2;
+    const estHeight =
+      lines.length * target.fontSize * (target.lineHeight || 1.35) + target.padding * 2;
+
+    resizingRef.current = {
+      labelId,
+      corner,
+      startMouseClientX: e.clientX,
+      startMouseClientY: e.clientY,
+      startFontSize: target.fontSize,
+      startX: target.x,
+      startY: target.y,
+      startWidth: elem ? elem.offsetWidth : estWidth,
+      startHeight: elem ? elem.offsetHeight : estHeight,
+      rotation: target.rotation || 0,
+    };
+  };
+
   // Global mousemove / mouseup handlers
   useEffect(() => {
     const handleWindowMouseMove = (e: MouseEvent) => {
@@ -452,7 +545,21 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
       // 3. Eraser dragging
       if (isDrawingRef.current && activeTool === 'eraser') {
         const coords = clientToImageCoords(e.clientX, e.clientY);
-        eraseStrokesAt(coords, brushSize / 2);
+        if (eraserActionRef.current === 'strokes') {
+          eraseStrokesAt(coords, brushSize / 2);
+        } else if (currentStrokeRef.current) {
+          const newPt = { x: Math.round(coords.x), y: Math.round(coords.y) };
+          const pts = currentStrokeRef.current.points;
+          const last = pts[pts.length - 1];
+          if (!last || last.x !== newPt.x || last.y !== newPt.y) {
+            const updated: DrawingStroke = {
+              ...currentStrokeRef.current,
+              points: [...pts, newPt],
+            };
+            currentStrokeRef.current = updated;
+            setCurrentStroke(updated);
+          }
+        }
         return;
       }
 
@@ -568,6 +675,52 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
         const targetId = rotatingLabelIdRef.current;
         const updated = labels.map((l) => (l.id === targetId ? { ...l, rotation: normalized } : l));
         onLabelsChange(updated);
+        return;
+      }
+
+      // 9. Corner Resize Dragging (scales fontSize smoothly)
+      if (resizingRef.current) {
+        const r = resizingRef.current;
+        const rawDx = (e.clientX - r.startMouseClientX) / zoom.scale;
+        const rawDy = (e.clientY - r.startMouseClientY) / zoom.scale;
+
+        // Rotate mouse delta into label's local unrotated coordinate space
+        const rad = (-r.rotation * Math.PI) / 180;
+        const localDx = rawDx * Math.cos(rad) - rawDy * Math.sin(rad);
+        const localDy = rawDx * Math.sin(rad) + rawDy * Math.cos(rad);
+
+        const signedDx = r.corner === 'se' || r.corner === 'ne' ? localDx : -localDx;
+        const signedDy = r.corner === 'se' || r.corner === 'sw' ? localDy : -localDy;
+
+        const scaleX = (r.startWidth + signedDx) / Math.max(r.startWidth, 1);
+        const scaleY = (r.startHeight + signedDy) / Math.max(r.startHeight, 1);
+        const scaleFactor = Math.abs(scaleX - 1) > Math.abs(scaleY - 1) ? scaleX : scaleY;
+
+        const newFontSize = Math.round(Math.min(Math.max(r.startFontSize * scaleFactor, 8), 120));
+        const actualRatio = newFontSize / Math.max(r.startFontSize, 1);
+        const dW = r.startWidth * (actualRatio - 1);
+        const dH = r.startHeight * (actualRatio - 1);
+
+        let localOffsetX = 0;
+        let localOffsetY = 0;
+        if (r.corner === 'sw' || r.corner === 'nw') localOffsetX = -dW;
+        if (r.corner === 'ne' || r.corner === 'nw') localOffsetY = -dH;
+
+        const rotRad = (r.rotation * Math.PI) / 180;
+        const offsetX = localOffsetX * Math.cos(rotRad) - localOffsetY * Math.sin(rotRad);
+        const offsetY = localOffsetX * Math.sin(rotRad) + localOffsetY * Math.cos(rotRad);
+
+        const updated = labels.map((l) =>
+          l.id === r.labelId
+            ? {
+              ...l,
+              fontSize: newFontSize,
+              x: Math.round(r.startX + offsetX),
+              y: Math.round(r.startY + offsetY),
+            }
+            : l
+        );
+        onLabelsChange(updated);
       }
     };
 
@@ -577,6 +730,7 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
       }
       if (isDrawingRef.current) {
         isDrawingRef.current = false;
+        eraserActionRef.current = null;
         const finished = currentStrokeRef.current;
         if (finished && finished.points.length > 0 && onStrokesChange) {
           onStrokesChange([...strokesRef.current, finished]);
@@ -599,6 +753,9 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
       }
       if (rotatingLabelIdRef.current) {
         rotatingLabelIdRef.current = null;
+      }
+      if (resizingRef.current) {
+        resizingRef.current = null;
       }
     };
 
@@ -668,13 +825,12 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`relative w-full h-full overflow-hidden bg-slate-950 ${
-        isSpacePressed
-          ? 'cursor-grab active:cursor-grabbing'
-          : activeTool === 'brush' || activeTool === 'eraser'
+      className={`relative w-full h-full overflow-hidden bg-slate-950 ${isSpacePressed
+        ? 'cursor-grab active:cursor-grabbing'
+        : activeTool === 'brush' || activeTool === 'eraser'
           ? 'cursor-none'
           : 'cursor-default'
-      }`}
+        }`}
     >
       {/* Background Dot Grid for visual reference */}
       <div
@@ -753,11 +909,10 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
 
             {/* Labels Layer (over drawing strokes) */}
             <div
-              className={`absolute inset-0 ${
-                activeTool === 'brush' || activeTool === 'eraser'
-                  ? 'pointer-events-none'
-                  : 'pointer-events-auto'
-              }`}
+              className={`absolute inset-0 ${activeTool === 'brush' || activeTool === 'eraser'
+                ? 'pointer-events-none'
+                : 'pointer-events-auto'
+                }`}
               style={{ zIndex: 10 }}
             >
               {labels.map((label) => (
@@ -772,6 +927,7 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
                   onAddWaypoint={handleAddWaypoint}
                   onDeleteWaypoint={handleDeleteWaypoint}
                   onRotateMouseDown={handleRotateMouseDown}
+                  onResizeMouseDown={handleResizeMouseDown}
                   onTextChange={handleTextChange}
                 />
               ))}
@@ -825,7 +981,7 @@ export const CanvasArea: React.FC<CanvasAreaProps> = ({
           </span>
         ) : (
           <span className="flex items-center gap-1 text-rose-300">
-            <Eraser className="w-3.5 h-3.5" /> Drag across strokes to erase color
+            <Eraser className="w-3.5 h-3.5" /> Drag across strokes or diagram to erase
           </span>
         )}
       </div>

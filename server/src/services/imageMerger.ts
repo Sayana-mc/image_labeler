@@ -182,10 +182,11 @@ export async function mergeLabelsWithImage(req: MergeRequest, uploadsDir: string
     const fontSize = label.fontSize || 16;
     const padding = label.padding || 8;
     const fontFamily = label.fontFamily || 'Inter, -apple-system, sans-serif';
-    const textColor = label.textColor || '#ffffff';
-    const bgColor = label.backgroundColor || 'rgba(15, 23, 42, 0.85)';
-    const borderColor = label.borderColor || 'rgba(255, 255, 255, 0.2)';
-    const borderWidth = label.borderWidth ?? 1;
+    const isTransparent = !label.backgroundColor || label.backgroundColor === 'transparent';
+    const textColor = label.textColor || (isTransparent ? '#0f172a' : '#ffffff');
+    const bgColor = label.backgroundColor || 'transparent';
+    const borderColor = label.borderColor || 'transparent';
+    const borderWidth = label.borderWidth ?? 0;
     const borderRadius = label.borderRadius ?? 6;
 
     const lines = label.text.split(/\r?\n/);
@@ -211,13 +212,22 @@ export async function mergeLabelsWithImage(req: MergeRequest, uploadsDir: string
       )
       .join('');
 
+    let bgSvg = '';
+    if (!isTransparent) {
+      bgSvg = `<rect x="0" y="0" width="${boxWidth}" height="${boxHeight}"
+              rx="${borderRadius}" ry="${borderRadius}"
+              fill="${bgColor}" stroke="${borderColor}" stroke-width="${borderWidth}"
+              filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))" />`;
+    } else if (borderWidth > 0 && borderColor && borderColor !== 'transparent') {
+      bgSvg = `<rect x="0" y="0" width="${boxWidth}" height="${boxHeight}"
+              rx="${borderRadius}" ry="${borderRadius}"
+              fill="none" stroke="${borderColor}" stroke-width="${borderWidth}" />`;
+    }
+
     // Label background box + drop shadow filter rotated around its center
     svgElements.push(`
       <g transform="translate(${centerX}, ${centerY}) rotate(${rotation}) translate(${-boxWidth / 2}, ${-boxHeight / 2})">
-        <rect x="0" y="0" width="${boxWidth}" height="${boxHeight}"
-              rx="${borderRadius}" ry="${borderRadius}"
-              fill="${bgColor}" stroke="${borderColor}" stroke-width="${borderWidth}"
-              filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))" />
+        ${bgSvg}
         <text x="${padding}" y="${padding + fontSize * 0.95}"
               font-family="${fontFamily}" font-size="${fontSize}px" font-weight="600"
               fill="${textColor}">

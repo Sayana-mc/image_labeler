@@ -51,13 +51,13 @@ const COLOR_PRESETS = [
 ];
 
 const BG_PRESETS = [
+  { name: 'Transparent', bg: 'transparent', border: 'transparent' },
   { name: 'Dark Slate', bg: 'rgba(15, 23, 42, 0.9)', border: 'rgba(51, 65, 85, 0.8)' },
   { name: 'Pure Black', bg: 'rgba(0, 0, 0, 0.85)', border: 'rgba(255, 255, 255, 0.2)' },
   { name: 'Sky Badge', bg: 'rgba(2, 132, 199, 0.9)', border: '#38bdf8' },
   { name: 'Emerald Badge', bg: 'rgba(5, 150, 105, 0.9)', border: '#34d399' },
   { name: 'Amber Badge', bg: 'rgba(217, 119, 6, 0.9)', border: '#fbbf24' },
   { name: 'White Crisp', bg: 'rgba(248, 250, 252, 0.95)', border: '#cbd5e1' },
-  { name: 'Transparent', bg: 'transparent', border: 'transparent' },
 ];
 
 export const BatchControls: React.FC<BatchControlsProps> = ({
@@ -467,7 +467,10 @@ export const BatchControls: React.FC<BatchControlsProps> = ({
                       backgroundColor: bg.bg,
                       borderColor: bg.border,
                       borderWidth: bg.border === 'transparent' ? 0 : 1,
-                      textColor: bg.name === 'White Crisp' ? '#0f172a' : '#ffffff',
+                      textColor:
+                        bg.name === 'Transparent' || bg.name === 'White Crisp'
+                          ? '#0f172a'
+                          : '#ffffff',
                     })
                   }
                   className="px-2 py-1 bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80 rounded text-[11px] text-slate-200 flex items-center gap-1.5 transition-colors"

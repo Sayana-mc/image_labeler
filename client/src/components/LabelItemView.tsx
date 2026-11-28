@@ -13,6 +13,11 @@ interface LabelItemViewProps {
   onAddWaypoint?: (labelId: string, lineId: string, atIndex: number, point: { x: number; y: number }) => void;
   onDeleteWaypoint?: (labelId: string, lineId: string, index: number) => void;
   onRotateMouseDown?: (e: React.MouseEvent, labelId: string) => void;
+  onResizeMouseDown?: (
+    e: React.MouseEvent,
+    labelId: string,
+    corner: 'se' | 'sw' | 'ne' | 'nw'
+  ) => void;
   onTextChange: (id: string, newText: string) => void;
 }
 
@@ -26,6 +31,7 @@ export const LabelItemView: React.FC<LabelItemViewProps> = ({
   onAddWaypoint,
   onDeleteWaypoint,
   onRotateMouseDown,
+  onResizeMouseDown,
   onTextChange,
 }) => {
   const [isEditing, setIsEditing] = useState(false);
@@ -68,6 +74,7 @@ export const LabelItemView: React.FC<LabelItemViewProps> = ({
   const lines = label.text.split('\n');
   const rotation = label.rotation || 0;
   const lineHeightMultiplier = label.lineHeight || 1.35;
+  const isTransparent = !label.backgroundColor || label.backgroundColor === 'transparent';
 
   const pointerLines = getLabelPointerLines(label);
 
@@ -218,6 +225,8 @@ export const LabelItemView: React.FC<LabelItemViewProps> = ({
         className={`absolute cursor-move select-none transition-shadow ${
           isSelected
             ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 shadow-lg shadow-sky-500/30'
+            : isTransparent
+            ? 'hover:ring-1 hover:ring-sky-400/50 rounded'
             : 'hover:ring-1 hover:ring-slate-400 shadow-md'
         }`}
         style={{
@@ -228,11 +237,11 @@ export const LabelItemView: React.FC<LabelItemViewProps> = ({
           zIndex: isSelected ? 50 : label.zIndex,
           borderRadius: `${label.borderRadius}px`,
           backgroundColor: label.backgroundColor,
-          borderColor: label.borderColor,
-          borderWidth: `${label.borderWidth}px`,
-          borderStyle: label.borderWidth > 0 ? 'solid' : 'none',
+          borderColor: isTransparent ? 'transparent' : label.borderColor,
+          borderWidth: isTransparent ? 0 : `${label.borderWidth}px`,
+          borderStyle: !isTransparent && label.borderWidth > 0 ? 'solid' : 'none',
           padding: `${label.padding}px`,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
+          boxShadow: isTransparent ? 'none' : '0 2px 8px rgba(0,0,0,0.5)',
         }}
       >
         {/* Interactive Rotation Stem and Handle when selected */}
@@ -282,9 +291,28 @@ export const LabelItemView: React.FC<LabelItemViewProps> = ({
           </div>
         )}
 
-        {/* Small Selection Dot */}
-        {isSelected && (
-          <div className="absolute -top-1.5 -right-1.5 w-3 h-3 rounded-full bg-sky-500 border border-white" />
+        {/* Corner Resize Handles */}
+        {isSelected && !isEditing && onResizeMouseDown && (
+          <>
+            {(
+              [
+                { corner: 'nw', pos: '-top-1.5 -left-1.5', cursor: 'cursor-nwse-resize' },
+                { corner: 'ne', pos: '-top-1.5 -right-1.5', cursor: 'cursor-nesw-resize' },
+                { corner: 'sw', pos: '-bottom-1.5 -left-1.5', cursor: 'cursor-nesw-resize' },
+                { corner: 'se', pos: '-bottom-1.5 -right-1.5', cursor: 'cursor-nwse-resize' },
+              ] as const
+            ).map(({ corner, pos, cursor }) => (
+              <div
+                key={corner}
+                onMouseDown={(e) => {
+                  e.stopPropagation();
+                  onResizeMouseDown(e, label.id, corner);
+                }}
+                className={`absolute ${pos} w-3 h-3 rounded-full bg-sky-500 hover:bg-sky-400 border border-white shadow-sm hover:scale-125 transition-transform z-50 ${cursor}`}
+                title="Drag to resize"
+              />
+            ))}
+          </>
         )}
       </div>
     </>

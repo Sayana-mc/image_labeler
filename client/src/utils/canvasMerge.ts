@@ -180,19 +180,23 @@ export async function mergeAndExportClientCanvas(
     const halfW = boxWidth / 2;
     const halfH = boxHeight / 2;
 
-    // Shadow
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
-    ctx.shadowBlur = 8;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 3;
+    const isTransparent = !label.backgroundColor || label.backgroundColor === 'transparent';
 
     // Background pill/box
-    ctx.fillStyle = label.backgroundColor || 'rgba(15, 23, 42, 0.9)';
-    roundRect(ctx, -halfW, -halfH, boxWidth, boxHeight, label.borderRadius ?? 6);
-    ctx.fill();
+    if (!isTransparent) {
+      // Shadow
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 3;
+
+      ctx.fillStyle = label.backgroundColor || 'rgba(15, 23, 42, 0.9)';
+      roundRect(ctx, -halfW, -halfH, boxWidth, boxHeight, label.borderRadius ?? 6);
+      ctx.fill();
+    }
 
     // Border
-    if (label.borderWidth > 0 && label.borderColor) {
+    if (!isTransparent && label.borderWidth > 0 && label.borderColor && label.borderColor !== 'transparent') {
       ctx.shadowColor = 'transparent'; // reset shadow for stroke
       ctx.lineWidth = label.borderWidth;
       ctx.strokeStyle = label.borderColor;
@@ -202,7 +206,7 @@ export async function mergeAndExportClientCanvas(
 
     // Text - render each line
     ctx.shadowColor = 'transparent';
-    ctx.fillStyle = label.textColor || '#ffffff';
+    ctx.fillStyle = label.textColor || (isTransparent ? '#0f172a' : '#ffffff');
     ctx.textBaseline = 'top';
     lines.forEach((line, index) => {
       ctx.fillText(

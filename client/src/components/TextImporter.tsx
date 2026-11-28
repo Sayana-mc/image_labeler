@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
-import { Plus, ListPlus, Sparkles, AlignLeft, Split } from 'lucide-react';
+import { Plus, ListPlus, Sparkles, AlignLeft, Sliders, Palette } from 'lucide-react';
+import { LabelItem } from '../types';
 
 interface TextImporterProps {
-  onAddLabels: (texts: string[], layout?: 'grid' | 'column' | 'center') => void;
+  onAddLabels: (
+    texts: string[],
+    layout?: 'grid' | 'column' | 'center',
+    styleOptions?: Partial<LabelItem>
+  ) => void;
 }
 
 const PRESET_LISTS = [
@@ -33,6 +38,33 @@ export const TextImporter: React.FC<TextImporterProps> = ({ onAddLabels }) => {
   const [singleText, setSingleText] = useState('');
   const [placementMode, setPlacementMode] = useState<'grid' | 'column' | 'center'>('grid');
   const [bulkSplitMode, setBulkSplitMode] = useState<'lines' | 'blocks' | 'single'>('lines');
+  const [bgStyle, setBgStyle] = useState<'transparent' | 'dark' | 'white'>('transparent');
+  const [textColor, setTextColor] = useState<string>('#0f172a');
+
+  const getStyleOptions = (): Partial<LabelItem> => {
+    if (bgStyle === 'transparent') {
+      return {
+        backgroundColor: 'transparent',
+        borderColor: 'transparent',
+        borderWidth: 0,
+        textColor,
+      };
+    } else if (bgStyle === 'dark') {
+      return {
+        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+        borderColor: '#38bdf8',
+        borderWidth: 1.5,
+        textColor: textColor === '#0f172a' ? '#ffffff' : textColor,
+      };
+    } else {
+      return {
+        backgroundColor: 'rgba(248, 250, 252, 0.95)',
+        borderColor: '#cbd5e1',
+        borderWidth: 1,
+        textColor: textColor === '#ffffff' ? '#0f172a' : textColor,
+      };
+    }
+  };
 
   const handleAddBulk = () => {
     if (!bulkText.trim()) return;
@@ -57,7 +89,7 @@ export const TextImporter: React.FC<TextImporterProps> = ({ onAddLabels }) => {
     }
 
     if (items.length > 0) {
-      onAddLabels(items, placementMode);
+      onAddLabels(items, placementMode, getStyleOptions());
       setBulkText('');
     }
   };
@@ -65,7 +97,7 @@ export const TextImporter: React.FC<TextImporterProps> = ({ onAddLabels }) => {
   const handleAddSingle = (e: React.FormEvent) => {
     e.preventDefault();
     if (!singleText.trim()) return;
-    onAddLabels([singleText.trim()], 'center');
+    onAddLabels([singleText.trim()], 'center', getStyleOptions());
     setSingleText('');
   };
 
@@ -73,18 +105,115 @@ export const TextImporter: React.FC<TextImporterProps> = ({ onAddLabels }) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       if (singleText.trim()) {
-        onAddLabels([singleText.trim()], 'center');
+        onAddLabels([singleText.trim()], 'center', getStyleOptions());
         setSingleText('');
       }
     }
   };
 
   const handleApplyPreset = (items: string[]) => {
-    onAddLabels(items, placementMode);
+    onAddLabels(items, placementMode, getStyleOptions());
   };
 
   return (
     <div className="space-y-4">
+      {/* Label Appearance Settings for new labels */}
+      <div className="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5 space-y-2">
+        <div className="flex items-center justify-between text-xs font-medium text-slate-300">
+          <span className="flex items-center gap-1.5">
+            <Sliders className="w-3.5 h-3.5 text-sky-400" />
+            New Label Style
+          </span>
+          <span className="text-[10px] text-sky-400 font-normal">
+            {bgStyle === 'transparent' ? 'Transparent (No Background)' : bgStyle === 'dark' ? 'Dark Badge' : 'White Badge'}
+          </span>
+        </div>
+
+        {/* Background mode toggle */}
+        <div className="grid grid-cols-3 gap-1 bg-slate-950 p-1 rounded-md border border-slate-800/80 text-[11px]">
+          <button
+            type="button"
+            onClick={() => {
+              setBgStyle('transparent');
+              if (textColor === '#ffffff') setTextColor('#0f172a');
+            }}
+            className={`py-1 px-1.5 rounded transition-colors text-center font-medium ${
+              bgStyle === 'transparent'
+                ? 'bg-sky-600 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+            }`}
+          >
+            Transparent
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setBgStyle('dark');
+              if (textColor === '#0f172a') setTextColor('#ffffff');
+            }}
+            className={`py-1 px-1.5 rounded transition-colors text-center font-medium ${
+              bgStyle === 'dark'
+                ? 'bg-sky-600 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+            }`}
+          >
+            Dark Badge
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setBgStyle('white');
+              if (textColor === '#ffffff') setTextColor('#0f172a');
+            }}
+            className={`py-1 px-1.5 rounded transition-colors text-center font-medium ${
+              bgStyle === 'white'
+                ? 'bg-sky-600 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+            }`}
+          >
+            White Badge
+          </button>
+        </div>
+
+        {/* Text color selector */}
+        <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400">
+          <span className="flex items-center gap-1">
+            <Palette className="w-3 h-3 text-sky-400" />
+            Text Color:
+          </span>
+          <div className="flex items-center gap-1.5">
+            {[
+              { name: 'Slate/Black', color: '#0f172a' },
+              { name: 'White', color: '#ffffff' },
+              { name: 'Sky', color: '#38bdf8' },
+              { name: 'Emerald', color: '#34d399' },
+              { name: 'Amber', color: '#fbbf24' },
+              { name: 'Red', color: '#ef4444' },
+            ].map((p) => (
+              <button
+                key={p.name}
+                type="button"
+                onClick={() => setTextColor(p.color)}
+                className={`w-4 h-4 rounded-full border transition-transform ${
+                  textColor === p.color
+                    ? 'scale-125 ring-2 ring-sky-400 ring-offset-1 ring-offset-slate-900 border-white'
+                    : 'border-slate-600 hover:scale-110'
+                }`}
+                style={{ backgroundColor: p.color }}
+                title={p.name}
+              />
+            ))}
+            <input
+              type="color"
+              value={textColor}
+              onChange={(e) => setTextColor(e.target.value)}
+              className="w-4 h-4 rounded-full cursor-pointer bg-transparent border-0 ml-0.5"
+              title="Custom text color"
+            />
+          </div>
+        </div>
+      </div>
+
       {/* Single label quick add (with multiline support) */}
       <form onSubmit={handleAddSingle} className="space-y-1.5">
         <div className="flex items-center justify-between text-xs text-slate-400 font-medium">

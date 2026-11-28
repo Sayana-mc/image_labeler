@@ -347,7 +347,8 @@ export const App: React.FC = () => {
   // Add labels from Text Importer
   const handleAddLabels = (
     texts: string[],
-    layout: 'grid' | 'column' | 'center' = 'grid'
+    layout: 'grid' | 'column' | 'center' = 'grid',
+    styleOptions?: Partial<LabelItem>
   ) => {
     const startX = 60;
     const startY = 80;
@@ -378,15 +379,16 @@ export const App: React.FC = () => {
         y: Math.round(y),
         fontSize: 14,
         fontFamily: 'Inter, sans-serif',
-        textColor: '#ffffff',
-        backgroundColor: 'rgba(15, 23, 42, 0.9)',
-        borderColor: '#38bdf8',
-        borderWidth: 1.5,
+        textColor: '#0f172a',
+        backgroundColor: 'transparent',
+        borderColor: 'transparent',
+        borderWidth: 0,
         borderRadius: 6,
-        padding: 8,
+        padding: 6,
         hasPointer: false,
         visible: true,
         zIndex: labels.length + idx + 1,
+        ...styleOptions,
       };
     });
 
