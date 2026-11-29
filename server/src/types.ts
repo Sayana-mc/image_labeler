@@ -15,6 +15,7 @@ export interface LabelItem {
   pointerTarget?: { x: number; y: number };
   pointerLines?: PointerLine[];
   visible?: boolean;
+  zIndex?: number;
   rotation?: number;
   lineHeight?: number;
 }
