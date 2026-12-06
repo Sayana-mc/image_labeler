@@ -14,9 +14,22 @@ import {
   MousePointer,
   Paintbrush,
   Eraser,
-  Trash2
+  Trash2,
+  Shapes,
+  Minus,
+  ArrowUpRight,
+  Square,
+  RectangleHorizontal,
+  Circle,
+  BoxSelect,
+  Scissors,
+  Copy,
+  ClipboardPaste,
+  RotateCw,
+  FlipHorizontal2,
+  FlipVertical2
 } from 'lucide-react';
-import { ZoomState, ActiveTool } from '../types';
+import { ZoomState, ActiveTool, ShapeType } from '../types';
 
 interface HeaderProps {
   imageName: string;
@@ -49,6 +62,28 @@ interface HeaderProps {
   onBrushOpacityChange: (opacity: number) => void;
   drawingStrokesCount: number;
   onClearDrawings: () => void;
+
+  // Shapes Props
+  shapeType: ShapeType;
+  onShapeTypeChange: (type: ShapeType) => void;
+  shapeColor: string;
+  onShapeColorChange: (color: string) => void;
+  shapeStrokeWidth: number;
+  onShapeStrokeWidthChange: (width: number) => void;
+  selectedShapeCount: number;
+  onDeleteSelectedShapes: () => void;
+
+  // Selection & Transform Props
+  hasRegionSelection: boolean;
+  selectedPatchCount: number;
+  hasClipboardPatch: boolean;
+  onCutRegion: () => void;
+  onCopyRegion: () => void;
+  onPasteRegion: () => void;
+  onRotatePatch: (deg: 90 | 180 | 270) => void;
+  onFlipPatchH: () => void;
+  onFlipPatchV: () => void;
+  onDeleteSelectedPatches: () => void;
 }
 
 const BRUSH_COLORS = [
@@ -92,6 +127,24 @@ export const Header: React.FC<HeaderProps> = ({
   onBrushOpacityChange,
   drawingStrokesCount,
   onClearDrawings,
+  shapeType,
+  onShapeTypeChange,
+  shapeColor,
+  onShapeColorChange,
+  shapeStrokeWidth,
+  onShapeStrokeWidthChange,
+  selectedShapeCount,
+  onDeleteSelectedShapes,
+  hasRegionSelection,
+  selectedPatchCount,
+  hasClipboardPatch,
+  onCutRegion,
+  onCopyRegion,
+  onPasteRegion,
+  onRotatePatch,
+  onFlipPatchH,
+  onFlipPatchV,
+  onDeleteSelectedPatches,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -176,6 +229,32 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <Eraser className="w-3.5 h-3.5" />
           <span>Eraser</span>
+        </button>
+
+        <button
+          onClick={() => onToolChange('shape')}
+          className={`px-2.5 py-1 rounded text-xs font-medium flex items-center gap-1.5 transition-colors ${
+            activeTool === 'shape'
+              ? 'bg-emerald-600 text-white shadow-sm'
+              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+          }`}
+          title="Shapes Tool (S)"
+        >
+          <Shapes className="w-3.5 h-3.5" />
+          <span>Shapes</span>
+        </button>
+
+        <button
+          onClick={() => onToolChange('region')}
+          className={`px-2.5 py-1 rounded text-xs font-medium flex items-center gap-1.5 transition-colors ${
+            activeTool === 'region'
+              ? 'bg-violet-600 text-white shadow-sm'
+              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+          }`}
+          title="Select & Transform Image Region (R)"
+        >
+          <BoxSelect className="w-3.5 h-3.5" />
+          <span>Crop / Transform</span>
         </button>
       </div>
 
@@ -264,6 +343,200 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>
+          )}
+        </div>
+      )}
+
+      {/* Shape Settings Sub-bar (Visible when Shapes tool is active or shapes are selected) */}
+      {(activeTool === 'shape' || (activeTool === 'select' && selectedShapeCount > 0)) && (
+        <div className="flex items-center bg-slate-950/80 px-2.5 py-1 rounded-lg border border-emerald-900/40 gap-2 shrink-0 animate-in fade-in duration-150">
+          {activeTool === 'shape' && (
+            <>
+              <div className="flex items-center gap-0.5">
+                {[
+                  { id: 'line' as ShapeType, label: 'Line (Hold Shift to snap H/V)', icon: <Minus className="w-3.5 h-3.5 -rotate-45" /> },
+                  { id: 'arrow' as ShapeType, label: 'Arrow (Hold Shift to snap H/V)', icon: <ArrowUpRight className="w-3.5 h-3.5" /> },
+                  { id: 'rectangle' as ShapeType, label: 'Rectangle', icon: <RectangleHorizontal className="w-3.5 h-3.5" /> },
+                  { id: 'square' as ShapeType, label: 'Square', icon: <Square className="w-3.5 h-3.5" /> },
+                  { id: 'circle' as ShapeType, label: 'Circle', icon: <Circle className="w-3.5 h-3.5" /> },
+                  {
+                    id: 'ellipse' as ShapeType,
+                    label: 'Ellipse',
+                    icon: (
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <ellipse cx="8" cy="8" rx="6.5" ry="4" />
+                      </svg>
+                    ),
+                  },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => onShapeTypeChange(item.id)}
+                    title={item.label}
+                    className={`p-1 rounded transition-colors ${
+                      shapeType === item.id
+                        ? 'bg-emerald-600 text-white shadow-sm'
+                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                    }`}
+                  >
+                    {item.icon}
+                  </button>
+                ))}
+              </div>
+              <div className="w-px h-4 bg-slate-800 mx-0.5" />
+            </>
+          )}
+
+          {/* Line Thickness */}
+          <div className="flex items-center gap-1">
+            <span className="text-[11px] text-slate-400 font-medium">Width:</span>
+            <input
+              type="range"
+              min="1"
+              max="20"
+              step="1"
+              value={shapeStrokeWidth}
+              onChange={(e) => onShapeStrokeWidthChange(Number(e.target.value))}
+              className="w-16 h-1.5 accent-emerald-500 bg-slate-800 rounded cursor-pointer"
+            />
+            <span className="text-[11px] font-mono text-emerald-400 w-7 text-right">{shapeStrokeWidth}px</span>
+            <div className="flex items-center gap-0.5 ml-0.5">
+              {[1, 2, 4, 6].map((w) => (
+                <button
+                  key={w}
+                  onClick={() => onShapeStrokeWidthChange(w)}
+                  className={`px-1 py-0.5 rounded text-[10px] font-mono transition-colors ${
+                    shapeStrokeWidth === w
+                      ? 'bg-emerald-500 text-slate-950 font-bold'
+                      : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  {w}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="w-px h-4 bg-slate-800 mx-0.5" />
+
+          {/* Shape Color */}
+          <div className="flex items-center gap-1">
+            {BRUSH_COLORS.map((c) => (
+              <button
+                key={c}
+                onClick={() => onShapeColorChange(c)}
+                className={`w-4 h-4 rounded-full border transition-transform hover:scale-125 ${
+                  shapeColor === c ? 'ring-2 ring-white scale-110' : 'border-slate-700'
+                }`}
+                style={{ backgroundColor: c }}
+                title={`Color ${c}`}
+              />
+            ))}
+            <input
+              type="color"
+              value={shapeColor}
+              onChange={(e) => onShapeColorChange(e.target.value)}
+              className="w-5 h-5 rounded-full cursor-pointer bg-transparent border-0"
+              title="Custom shape color"
+            />
+          </div>
+
+          {selectedShapeCount > 0 && (
+            <>
+              <div className="w-px h-4 bg-slate-800 mx-0.5" />
+              <button
+                onClick={onDeleteSelectedShapes}
+                className="p-1 hover:bg-rose-950/60 text-rose-400 hover:text-rose-300 rounded transition-colors"
+                title="Delete Selected Shape(s) (Del)"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Selection & Transform Sub-bar (Visible when Crop/Transform tool is active or a patch is selected) */}
+      {(activeTool === 'region' || (activeTool === 'select' && selectedPatchCount > 0)) && (
+        <div className="flex items-center bg-slate-950/80 px-2.5 py-1 rounded-lg border border-violet-900/50 gap-1.5 shrink-0 animate-in fade-in duration-150">
+          <button
+            onClick={onCutRegion}
+            disabled={!hasRegionSelection && selectedPatchCount === 0}
+            className="px-2 py-0.5 rounded text-[11px] font-medium flex items-center gap-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-35 text-slate-200 transition-colors"
+            title="Cut selected region/patch (Ctrl+X)"
+          >
+            <Scissors className="w-3 h-3 text-violet-400" />
+            <span>Cut</span>
+          </button>
+
+          <button
+            onClick={onCopyRegion}
+            disabled={!hasRegionSelection && selectedPatchCount === 0}
+            className="px-2 py-0.5 rounded text-[11px] font-medium flex items-center gap-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-35 text-slate-200 transition-colors"
+            title="Copy selected region/patch (Ctrl+C)"
+          >
+            <Copy className="w-3 h-3 text-sky-400" />
+            <span>Copy</span>
+          </button>
+
+          <button
+            onClick={onPasteRegion}
+            disabled={!hasClipboardPatch}
+            className="px-2 py-0.5 rounded text-[11px] font-medium flex items-center gap-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-35 text-slate-200 transition-colors"
+            title="Paste copied region (Ctrl+V)"
+          >
+            <ClipboardPaste className="w-3 h-3 text-emerald-400" />
+            <span>Paste</span>
+          </button>
+
+          <div className="w-px h-4 bg-slate-800 mx-0.5" />
+
+          {([90, 180, 270] as const).map((deg) => (
+            <button
+              key={deg}
+              onClick={() => onRotatePatch(deg)}
+              disabled={!hasRegionSelection && selectedPatchCount === 0}
+              className="px-1.5 py-0.5 rounded text-[10px] font-mono flex items-center gap-0.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-35 text-slate-200 transition-colors"
+              title={`Rotate ${deg}°`}
+            >
+              <RotateCw className="w-3 h-3 text-violet-400" />
+              <span>{deg}°</span>
+            </button>
+          ))}
+
+          <div className="w-px h-4 bg-slate-800 mx-0.5" />
+
+          <button
+            onClick={onFlipPatchH}
+            disabled={!hasRegionSelection && selectedPatchCount === 0}
+            className="px-1.5 py-0.5 rounded text-[11px] font-medium flex items-center gap-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-35 text-slate-200 transition-colors"
+            title="Flip Horizontally (Left/Right)"
+          >
+            <FlipHorizontal2 className="w-3.5 h-3.5 text-amber-400" />
+            <span>Flip H</span>
+          </button>
+
+          <button
+            onClick={onFlipPatchV}
+            disabled={!hasRegionSelection && selectedPatchCount === 0}
+            className="px-1.5 py-0.5 rounded text-[11px] font-medium flex items-center gap-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-35 text-slate-200 transition-colors"
+            title="Flip Vertically (Upside Down)"
+          >
+            <FlipVertical2 className="w-3.5 h-3.5 text-amber-400" />
+            <span>Flip V</span>
+          </button>
+
+          {selectedPatchCount > 0 && (
+            <>
+              <div className="w-px h-4 bg-slate-800 mx-0.5" />
+              <button
+                onClick={onDeleteSelectedPatches}
+                className="p-1 hover:bg-rose-950/60 text-rose-400 hover:text-rose-300 rounded transition-colors"
+                title="Delete Selected Cutout (Del)"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </>
           )}
         </div>
       )}

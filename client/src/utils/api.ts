@@ -39,7 +39,10 @@ export async function mergeOnServer(
   imageHeight: number,
   labels: LabelItem[],
   strokes: import('../types').DrawingStroke[] = [],
-  format: 'png' | 'jpeg' = 'png'
+  format: 'png' | 'jpeg' = 'png',
+  shapes: import('../types').ShapeItem[] = [],
+  patches: import('../types').ImagePatchItem[] = [],
+  cutMasks: import('../types').CutMaskItem[] = []
 ): Promise<MergeResponse> {
   const res = await fetch('/api/merge', {
     method: 'POST',
@@ -52,6 +55,9 @@ export async function mergeOnServer(
       imageHeight,
       labels,
       strokes,
+      shapes,
+      patches,
+      cutMasks,
       format,
     }),
   });

@@ -1,5 +1,6 @@
-import { LabelItem, DrawingStroke, getLabelPointerLines } from '../types';
+import { LabelItem, DrawingStroke, ShapeItem, ImagePatchItem, CutMaskItem, getLabelPointerLines } from '../types';
 import { getResolvedLinePoints, calculateArrowhead } from './lineUtils';
+import { getShapeCenter } from './shapeUtils';
 
 function roundRect(
   ctx: CanvasRenderingContext2D,
@@ -50,7 +51,10 @@ export async function mergeAndExportClientCanvas(
   labels: LabelItem[],
   strokes: DrawingStroke[] = [],
   format: 'png' | 'jpeg' | 'webp' = 'png',
-  quality: number = 0.95
+  quality: number = 0.95,
+  shapes: ShapeItem[] = [],
+  patches: ImagePatchItem[] = [],
+  cutMasks: CutMaskItem[] = []
 ): Promise<string> {
   const img = await loadImage(imageSrc);
 
@@ -63,12 +67,40 @@ export async function mergeAndExportClientCanvas(
     throw new Error('Failed to get 2D canvas context');
   }
 
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
   // 1. Draw base image (flatten onto white for JPEG which has no alpha channel)
   if (format === 'jpeg') {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+  // 1b. Draw cut-out masks (white-out regions left behind when a selection is cut/moved)
+  for (const mask of cutMasks) {
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(mask.x, mask.y, mask.width, mask.height);
+    ctx.restore();
+  }
+
+  // 1c. Draw transformed image patches (cut/copied/pasted regions)
+  const sortedPatches = [...patches].sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0));
+  for (const patch of sortedPatches) {
+    if (patch.visible === false) continue;
+    const patchImg = await loadImage(patch.imageDataUrl);
+    ctx.save();
+    const cx = patch.x + patch.width / 2;
+    const cy = patch.y + patch.height / 2;
+    ctx.translate(cx, cy);
+    if (patch.rotation) {
+      ctx.rotate((patch.rotation * Math.PI) / 180);
+    }
+    ctx.scale(patch.flipH ? -1 : 1, patch.flipV ? -1 : 1);
+    ctx.drawImage(patchImg, -patch.width / 2, -patch.height / 2, patch.width, patch.height);
+    ctx.restore();
+  }
 
   // 2. Draw brush & eraser strokes (on top of image, below labels)
   for (const stroke of strokes) {
@@ -95,6 +127,75 @@ export async function mergeAndExportClientCanvas(
       }
       ctx.stroke();
     }
+    ctx.restore();
+  }
+
+  // 2b. Draw shapes (on top of brush strokes, below labels)
+  const sortedShapes = [...shapes].sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0));
+  for (const shape of sortedShapes) {
+    if (shape.visible === false) continue;
+    ctx.save();
+
+    const center = getShapeCenter(shape);
+    const rotation = shape.rotation || 0;
+    const strokeWidth = shape.strokeWidth || 2;
+    ctx.strokeStyle = shape.color || '#ef4444';
+    ctx.fillStyle = shape.color || '#ef4444';
+    ctx.lineWidth = strokeWidth;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.translate(center.x, center.y);
+    if (rotation !== 0) {
+      ctx.rotate((rotation * Math.PI) / 180);
+    }
+
+    if (shape.type === 'line' || shape.type === 'arrow') {
+      const p1 = { x: (shape.x1 ?? shape.x) - center.x, y: (shape.y1 ?? shape.y) - center.y };
+      const p2 = {
+        x: (shape.x2 ?? shape.x + shape.width) - center.x,
+        y: (shape.y2 ?? shape.y + shape.height) - center.y,
+      };
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+
+      if (shape.type === 'arrow') {
+        const arrowSize = 10 + strokeWidth * 1.8;
+        const arrow = calculateArrowhead(p1, p2, arrowSize);
+        ctx.beginPath();
+        ctx.moveTo(arrow[0].x, arrow[0].y);
+        ctx.lineTo(arrow[1].x, arrow[1].y);
+        ctx.lineTo(arrow[2].x, arrow[2].y);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (shape.type === 'rectangle' || shape.type === 'square') {
+      const w = Math.max(shape.width, 1);
+      const h = Math.max(shape.height, 1);
+      ctx.lineJoin = 'miter';
+      if (shape.fillColor && shape.fillColor !== 'transparent') {
+        ctx.save();
+        ctx.fillStyle = shape.fillColor;
+        ctx.fillRect(-w / 2, -h / 2, w, h);
+        ctx.restore();
+      }
+      ctx.strokeRect(-w / 2, -h / 2, w, h);
+    } else if (shape.type === 'circle' || shape.type === 'ellipse') {
+      const rx = Math.max(shape.width / 2, 0.5);
+      const ry = Math.max(shape.height / 2, 0.5);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      if (shape.fillColor && shape.fillColor !== 'transparent') {
+        ctx.save();
+        ctx.fillStyle = shape.fillColor;
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.stroke();
+    }
+
     ctx.restore();
   }
 

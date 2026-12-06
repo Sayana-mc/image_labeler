@@ -13,11 +13,22 @@ import {
   ActiveTool,
   DrawingStroke,
   PointerLine,
+  ShapeItem,
+  ShapeType,
+  ImagePatchItem,
+  CutMaskItem,
   getLabelPointerLines
 } from './types';
 import { mergeAndExportClientCanvas, downloadDataUrl } from './utils/canvasMerge';
 import { uploadImageToServer, mergeOnServer, fetchServerSamples } from './utils/api';
-import { ListPlus, Sliders, List, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { extractImageRegionDataUrl, RegionRect } from './utils/regionUtils';
+import {
+  saveWorkspace,
+  loadWorkspace,
+  ImageDocument,
+  AutosaveWorkspace,
+} from './utils/autosave';
+import { ListPlus, Sliders, List, AlertCircle, CheckCircle2, Plus, X, Image as ImageIcon } from 'lucide-react';
 
 export const App: React.FC = () => {
   // Image state
@@ -38,13 +49,55 @@ export const App: React.FC = () => {
   const [brushOpacity, setBrushOpacity] = useState<number>(1);
   const [strokes, setStrokes] = useState<DrawingStroke[]>([]);
 
+  // Shapes tool states
+  const [shapeType, setShapeType] = useState<ShapeType>('line');
+  const [shapeColor, setShapeColor] = useState<string>('#ef4444');
+  const [shapeStrokeWidth, setShapeStrokeWidth] = useState<number>(2);
+  const [shapes, setShapes] = useState<ShapeItem[]>([]);
+  const [selectedShapeIds, setSelectedShapeIds] = useState<string[]>([]);
+
+  // Region Selection & Image Patch Transform states
+  const [patches, setPatches] = useState<ImagePatchItem[]>([]);
+  const [cutMasks, setCutMasks] = useState<CutMaskItem[]>([]);
+  const [selectedPatchIds, setSelectedPatchIds] = useState<string[]>([]);
+  const [regionSelection, setRegionSelection] = useState<RegionRect | null>(null);
+  const [clipboardPatch, setClipboardPatch] = useState<{
+    imageDataUrl: string;
+    width: number;
+    height: number;
+    sourceX?: number;
+    sourceY?: number;
+    rotation?: number;
+    flipH?: boolean;
+    flipV?: boolean;
+  } | null>(null);
+  const pasteCountRef = useRef<number>(0);
+
   // Zoom and pan
   const [zoom, setZoom] = useState<ZoomState>({ scale: 0.9, panX: 60, panY: 40 });
 
   // History stack for Undo / Redo
-  const [history, setHistory] = useState<{ labels: LabelItem[]; strokes: DrawingStroke[] }[]>([]);
+  const [history, setHistory] = useState<
+    {
+      labels: LabelItem[];
+      strokes: DrawingStroke[];
+      shapes: ShapeItem[];
+      patches: ImagePatchItem[];
+      cutMasks: CutMaskItem[];
+    }[]
+  >([]);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
   const isUndoRedoActionRef = useRef(false);
+
+  // Multi-image workspace state
+  const [documents, setDocuments] = useState<ImageDocument[]>([]);
+  const [activeDocId, setActiveDocId] = useState<string>('');
+  const newImageInputRef = useRef<HTMLInputElement>(null);
+
+  // Autosave refs
+  const hasHydratedRef = useRef(false);
+  const localImageBlobRef = useRef<Blob | null>(null);
+  const latestWorkspaceRef = useRef<AutosaveWorkspace | null>(null);
 
   // Modals & notifications
   const [isSamplesModalOpen, setIsSamplesModalOpen] = useState(false);
@@ -59,60 +112,174 @@ export const App: React.FC = () => {
 
   // Push state to undo/redo history
   const pushHistory = useCallback(
-    (newLabels: LabelItem[], newStrokes: DrawingStroke[]) => {
+    (
+      newLabels: LabelItem[],
+      newStrokes: DrawingStroke[],
+      newShapes: ShapeItem[],
+      newPatches: ImagePatchItem[] = patches,
+      newCutMasks: CutMaskItem[] = cutMasks
+    ) => {
       if (isUndoRedoActionRef.current) {
         isUndoRedoActionRef.current = false;
         return;
       }
       setHistory((prev) => {
         const sliced = prev.slice(0, historyIndex + 1);
-        return [...sliced, { labels: newLabels, strokes: newStrokes }];
+        return [
+          ...sliced,
+          {
+            labels: newLabels,
+            strokes: newStrokes,
+            shapes: newShapes,
+            patches: newPatches,
+            cutMasks: newCutMasks,
+          },
+        ];
       });
       setHistoryIndex((prev) => prev + 1);
     },
-    [historyIndex]
+    [historyIndex, patches, cutMasks]
   );
 
   // Update labels and push to history
   const updateLabelsWithHistory = useCallback(
     (newLabels: LabelItem[]) => {
       setLabels(newLabels);
-      pushHistory(newLabels, strokes);
+      pushHistory(newLabels, strokes, shapes, patches, cutMasks);
     },
-    [pushHistory, strokes]
+    [pushHistory, strokes, shapes, patches, cutMasks]
   );
 
   // Update strokes and push to history
   const updateStrokesWithHistory = useCallback(
     (newStrokes: DrawingStroke[]) => {
       setStrokes(newStrokes);
-      pushHistory(labels, newStrokes);
+      pushHistory(labels, newStrokes, shapes, patches, cutMasks);
     },
-    [pushHistory, labels]
+    [pushHistory, labels, shapes, patches, cutMasks]
   );
 
-  // Load initial sample from backend or fallback
+  // Update shapes and push to history
+  const updateShapesWithHistory = useCallback(
+    (newShapes: ShapeItem[]) => {
+      setShapes(newShapes);
+      pushHistory(labels, strokes, newShapes, patches, cutMasks);
+    },
+    [pushHistory, labels, strokes, patches, cutMasks]
+  );
+
+  // Update patches and push to history
+  const updatePatchesWithHistory = useCallback(
+    (newPatches: ImagePatchItem[], newCutMasks: CutMaskItem[] = cutMasks) => {
+      setPatches(newPatches);
+      setCutMasks(newCutMasks);
+      pushHistory(labels, strokes, shapes, newPatches, newCutMasks);
+    },
+    [pushHistory, labels, strokes, shapes, cutMasks]
+  );
+
+  const computeFitZoom = (w: number, h: number): ZoomState => {
+    const viewportWidth = Math.max(window.innerWidth - 360, 320);
+    const viewportHeight = Math.max(window.innerHeight - 88, 280);
+    const scaleX = (viewportWidth * 0.85) / Math.max(w, 1);
+    const scaleY = (viewportHeight * 0.85) / Math.max(h, 1);
+    const fitScale = Math.min(scaleX, scaleY, 1.0);
+    const panX = Math.max(Math.round((viewportWidth - w * fitScale) / 2), 20);
+    const panY = Math.max(Math.round((viewportHeight - h * fitScale) / 2), 20);
+    return { scale: fitScale, panX, panY };
+  };
+
+  const applyDocumentToEditor = (doc: ImageDocument) => {
+    const restoredUrl = doc.imageBlob
+      ? URL.createObjectURL(doc.imageBlob)
+      : doc.imageUrl;
+    localImageBlobRef.current = doc.imageBlob ?? null;
+
+    setImageName(doc.imageName);
+    setImageUrl(restoredUrl);
+    setImageWidth(doc.imageWidth);
+    setImageHeight(doc.imageHeight);
+    setLabels(doc.labels || []);
+    setStrokes(doc.strokes || []);
+    setShapes(doc.shapes || []);
+    setPatches(doc.patches || []);
+    setCutMasks(doc.cutMasks || []);
+    setHistory(
+      doc.history && doc.history.length > 0
+        ? doc.history.map((h) => ({
+            ...h,
+            shapes: h.shapes || [],
+            patches: h.patches || [],
+            cutMasks: h.cutMasks || [],
+          }))
+        : [
+            {
+              labels: doc.labels || [],
+              strokes: doc.strokes || [],
+              shapes: doc.shapes || [],
+              patches: doc.patches || [],
+              cutMasks: doc.cutMasks || [],
+            },
+          ]
+    );
+    setHistoryIndex(
+      typeof doc.historyIndex === 'number' && doc.historyIndex >= 0
+        ? doc.historyIndex
+        : 0
+    );
+    if (doc.zoom) {
+      setZoom(doc.zoom);
+    }
+    setSelectedIds([]);
+    setSelectedShapeIds([]);
+    setSelectedPatchIds([]);
+    setRegionSelection(null);
+  };
+
+  const getCurrentDocSnapshot = (): ImageDocument => ({
+    id: activeDocId || `doc-${Date.now()}`,
+    imageName,
+    imageUrl,
+    imageWidth,
+    imageHeight,
+    imageBlob: imageUrl.startsWith('blob:') ? localImageBlobRef.current : null,
+    labels,
+    strokes,
+    shapes,
+    patches,
+    cutMasks,
+    history,
+    historyIndex,
+    zoom,
+    updatedAt: Date.now(),
+  });
+
+  // Load autosaved workspace (if any) or initial sample from backend
   useEffect(() => {
     async function init() {
-      const samples = await fetchServerSamples();
+      const [savedWorkspace, samples] = await Promise.all([
+        loadWorkspace(),
+        fetchServerSamples(),
+      ]);
+
       if (samples.length > 0) {
         setSampleList(samples);
+      }
+
+      if (savedWorkspace && savedWorkspace.documents.length > 0) {
+        const activeDoc =
+          savedWorkspace.documents.find((d) => d.id === savedWorkspace.activeDocId) ||
+          savedWorkspace.documents[0];
+        setDocuments(savedWorkspace.documents);
+        setActiveDocId(activeDoc.id);
+        applyDocumentToEditor(activeDoc);
+        hasHydratedRef.current = true;
+        return;
+      }
+
+      if (samples.length > 0) {
         const initialSample = samples[0];
-        setImageName(initialSample.name);
-        setImageUrl(initialSample.svgDataUrl);
-        setImageWidth(initialSample.width);
-        setImageHeight(initialSample.height);
-
-        const viewportWidth = window.innerWidth - 360;
-        const viewportHeight = window.innerHeight - 56;
-        const scaleX = (viewportWidth * 0.85) / initialSample.width;
-        const scaleY = (viewportHeight * 0.85) / initialSample.height;
-        const fitScale = Math.min(scaleX, scaleY, 1.0);
-        const panX = Math.max(Math.round((viewportWidth - initialSample.width * fitScale) / 2), 20);
-        const panY = Math.max(Math.round((viewportHeight - initialSample.height * fitScale) / 2), 20);
-        setZoom({ scale: fitScale, panX, panY });
-
-        // Populate initial labels
+        const fitZoom = computeFitZoom(initialSample.width, initialSample.height);
         const initialLabels: LabelItem[] = initialSample.defaultLabels.map((text, i) => ({
           id: `label-${Date.now()}-${i}`,
           text,
@@ -131,12 +298,72 @@ export const App: React.FC = () => {
           zIndex: 10 + i,
         }));
 
-        setLabels(initialLabels);
-        setHistory([{ labels: initialLabels, strokes: [] }]);
-        setHistoryIndex(0);
+        const initialDoc: ImageDocument = {
+          id: `doc-${Date.now()}`,
+          imageName: initialSample.name,
+          imageUrl: initialSample.svgDataUrl,
+          imageWidth: initialSample.width,
+          imageHeight: initialSample.height,
+          imageBlob: null,
+          labels: initialLabels,
+          strokes: [],
+          shapes: [],
+          patches: [],
+          cutMasks: [],
+          history: [{ labels: initialLabels, strokes: [], shapes: [], patches: [], cutMasks: [] }],
+          historyIndex: 0,
+          zoom: fitZoom,
+          updatedAt: Date.now(),
+        };
+
+        setDocuments([initialDoc]);
+        setActiveDocId(initialDoc.id);
+        applyDocumentToEditor(initialDoc);
       }
+
+      hasHydratedRef.current = true;
     }
     init();
+  }, []);
+
+  // Automatically save workspace & all open image documents to IndexedDB
+  useEffect(() => {
+    if (!hasHydratedRef.current || !imageUrl || !activeDocId) return;
+
+    const currentSnapshot = getCurrentDocSnapshot();
+    const updatedDocs = documents.some((d) => d.id === activeDocId)
+      ? documents.map((d) => (d.id === activeDocId ? currentSnapshot : d))
+      : [...documents, currentSnapshot];
+
+    const workspace: AutosaveWorkspace = {
+      activeDocId,
+      documents: updatedDocs,
+      updatedAt: Date.now(),
+    };
+    latestWorkspaceRef.current = workspace;
+
+    const timer = window.setTimeout(() => {
+      saveWorkspace(workspace).catch((err) => {
+        console.warn('Autosave failed:', err);
+      });
+    }, 250);
+
+    return () => window.clearTimeout(timer);
+  }, [activeDocId, documents, imageName, imageUrl, imageWidth, imageHeight, labels, strokes, shapes, patches, cutMasks, history, historyIndex, zoom]);
+
+  // Flush latest autosave immediately when the page is about to unload/hide
+  useEffect(() => {
+    const flushAutosave = () => {
+      if (hasHydratedRef.current && latestWorkspaceRef.current) {
+        saveWorkspace(latestWorkspaceRef.current).catch(() => {});
+      }
+    };
+    window.addEventListener('beforeunload', flushAutosave);
+    window.addEventListener('pagehide', flushAutosave);
+    return () => {
+      window.removeEventListener('beforeunload', flushAutosave);
+      window.removeEventListener('pagehide', flushAutosave);
+    };
   }, []);
 
   // Automatically switch tab to batch when items are selected
@@ -163,6 +390,10 @@ export const App: React.FC = () => {
         setActiveTool('brush');
       } else if (e.key === 'e' || e.key === 'E') {
         setActiveTool('eraser');
+      } else if (e.key === 's' || e.key === 'S') {
+        setActiveTool('shape');
+      } else if (e.key === 'r' || e.key === 'R') {
+        setActiveTool('region');
       }
     };
 
@@ -181,6 +412,9 @@ export const App: React.FC = () => {
     setHistoryIndex((prev) => prev - 1);
     setLabels(targetState.labels);
     setStrokes(targetState.strokes);
+    setShapes(targetState.shapes || []);
+    setPatches(targetState.patches || []);
+    setCutMasks(targetState.cutMasks || []);
   };
 
   const handleRedo = () => {
@@ -190,6 +424,246 @@ export const App: React.FC = () => {
     setHistoryIndex((prev) => prev + 1);
     setLabels(targetState.labels);
     setStrokes(targetState.strokes);
+    setShapes(targetState.shapes || []);
+    setPatches(targetState.patches || []);
+    setCutMasks(targetState.cutMasks || []);
+  };
+
+  const handleDeleteSelectedShapes = () => {
+    if (selectedShapeIds.length === 0) return;
+    const remaining = shapes.filter((s) => !selectedShapeIds.includes(s.id));
+    updateShapesWithHistory(remaining);
+    setSelectedShapeIds([]);
+    showToast(`Deleted ${selectedShapeIds.length} shape(s)`, 'success');
+  };
+
+  const handleShapeColorChange = (color: string) => {
+    setShapeColor(color);
+    if (selectedShapeIds.length > 0) {
+      const updated = shapes.map((s) =>
+        selectedShapeIds.includes(s.id) ? { ...s, color } : s
+      );
+      updateShapesWithHistory(updated);
+    }
+  };
+
+  const handleShapeStrokeWidthChange = (width: number) => {
+    setShapeStrokeWidth(width);
+    if (selectedShapeIds.length > 0) {
+      const updated = shapes.map((s) =>
+        selectedShapeIds.includes(s.id) ? { ...s, strokeWidth: width } : s
+      );
+      updateShapesWithHistory(updated);
+    }
+  };
+
+  // Lift a raw regionSelection into a movable/transformable ImagePatchItem + white CutMaskItem
+  const handleLiftRegion = async (
+    rect: RegionRect,
+    overrides?: Partial<ImagePatchItem>
+  ): Promise<ImagePatchItem | null> => {
+    if (!imageUrl || rect.width < 2 || rect.height < 2) return null;
+    try {
+      const imageDataUrl = await extractImageRegionDataUrl(imageUrl, rect, cutMasks, patches);
+      const mask: CutMaskItem = {
+        id: `mask-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        x: rect.x,
+        y: rect.y,
+        width: rect.width,
+        height: rect.height,
+      };
+      const newPatch: ImagePatchItem = {
+        id: `patch-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        imageDataUrl,
+        x: rect.x,
+        y: rect.y,
+        width: rect.width,
+        height: rect.height,
+        rotation: 0,
+        flipH: false,
+        flipV: false,
+        zIndex: (patches.length || 0) + 1,
+        visible: true,
+        ...overrides,
+      };
+      const nextPatches = [...patches, newPatch];
+      const nextMasks = [...cutMasks, mask];
+      updatePatchesWithHistory(nextPatches, nextMasks);
+      setRegionSelection(null);
+      setSelectedPatchIds([newPatch.id]);
+      return newPatch;
+    } catch (err: any) {
+      showToast(`Failed to extract selection: ${err.message}`, 'error');
+      return null;
+    }
+  };
+
+  const handleCopyRegion = async () => {
+    if (selectedPatchIds.length > 0) {
+      const target = patches.find((p) => p.id === selectedPatchIds[0]);
+      if (!target) return;
+      pasteCountRef.current = 0;
+      setClipboardPatch({
+        imageDataUrl: target.imageDataUrl,
+        width: target.width,
+        height: target.height,
+        sourceX: target.x,
+        sourceY: target.y,
+        rotation: target.rotation || 0,
+        flipH: target.flipH || false,
+        flipV: target.flipV || false,
+      });
+      showToast('Copied cutout to clipboard', 'success');
+      return;
+    }
+
+    if (regionSelection && regionSelection.width >= 2 && regionSelection.height >= 2 && imageUrl) {
+      try {
+        const imageDataUrl = await extractImageRegionDataUrl(imageUrl, regionSelection, cutMasks, patches);
+        pasteCountRef.current = 0;
+        setClipboardPatch({
+          imageDataUrl,
+          width: regionSelection.width,
+          height: regionSelection.height,
+          sourceX: regionSelection.x,
+          sourceY: regionSelection.y,
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        });
+        showToast('Copied selected region to clipboard', 'success');
+      } catch (err: any) {
+        showToast(`Copy failed: ${err.message}`, 'error');
+      }
+    }
+  };
+
+  const handleCutRegion = async () => {
+    if (selectedPatchIds.length > 0) {
+      const target = patches.find((p) => p.id === selectedPatchIds[0]);
+      if (!target) return;
+      pasteCountRef.current = 0;
+      setClipboardPatch({
+        imageDataUrl: target.imageDataUrl,
+        width: target.width,
+        height: target.height,
+        sourceX: target.x,
+        sourceY: target.y,
+        rotation: target.rotation || 0,
+        flipH: target.flipH || false,
+        flipV: target.flipV || false,
+      });
+      const remaining = patches.filter((p) => !selectedPatchIds.includes(p.id));
+      updatePatchesWithHistory(remaining, cutMasks);
+      setSelectedPatchIds([]);
+      showToast('Cut selection to clipboard', 'success');
+      return;
+    }
+
+    if (regionSelection && regionSelection.width >= 2 && regionSelection.height >= 2 && imageUrl) {
+      try {
+        const imageDataUrl = await extractImageRegionDataUrl(imageUrl, regionSelection, cutMasks, patches);
+        pasteCountRef.current = 0;
+        setClipboardPatch({
+          imageDataUrl,
+          width: regionSelection.width,
+          height: regionSelection.height,
+          sourceX: regionSelection.x,
+          sourceY: regionSelection.y,
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        });
+        const mask: CutMaskItem = {
+          id: `mask-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+          x: regionSelection.x,
+          y: regionSelection.y,
+          width: regionSelection.width,
+          height: regionSelection.height,
+        };
+        updatePatchesWithHistory(patches, [...cutMasks, mask]);
+        setRegionSelection(null);
+        showToast('Cut selected region to clipboard', 'success');
+      } catch (err: any) {
+        showToast(`Cut failed: ${err.message}`, 'error');
+      }
+    }
+  };
+
+  const handlePasteRegion = () => {
+    if (!clipboardPatch) return;
+    pasteCountRef.current += 1;
+    const offset = pasteCountRef.current * 24;
+    const baseX = clipboardPatch.sourceX ?? Math.round(imageWidth / 2 - clipboardPatch.width / 2);
+    const baseY = clipboardPatch.sourceY ?? Math.round(imageHeight / 2 - clipboardPatch.height / 2);
+    const pasteX = Math.max(0, Math.min(Math.max(imageWidth - clipboardPatch.width, 0), baseX + offset));
+    const pasteY = Math.max(0, Math.min(Math.max(imageHeight - clipboardPatch.height, 0), baseY + offset));
+    const newPatch: ImagePatchItem = {
+      id: `patch-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      imageDataUrl: clipboardPatch.imageDataUrl,
+      x: pasteX,
+      y: pasteY,
+      width: clipboardPatch.width,
+      height: clipboardPatch.height,
+      rotation: clipboardPatch.rotation || 0,
+      flipH: clipboardPatch.flipH || false,
+      flipV: clipboardPatch.flipV || false,
+      zIndex: (patches.length || 0) + 1,
+      visible: true,
+    };
+    updatePatchesWithHistory([...patches, newPatch], cutMasks);
+    setRegionSelection(null);
+    setSelectedPatchIds([newPatch.id]);
+    showToast('Pasted image region', 'success');
+  };
+
+  const handleRotatePatch = async (deg: 90 | 180 | 270) => {
+    if (selectedPatchIds.length > 0) {
+      const updated = patches.map((p) =>
+        selectedPatchIds.includes(p.id)
+          ? { ...p, rotation: ((p.rotation || 0) + deg) % 360 }
+          : p
+      );
+      updatePatchesWithHistory(updated, cutMasks);
+      return;
+    }
+    if (regionSelection && regionSelection.width >= 2 && regionSelection.height >= 2) {
+      await handleLiftRegion(regionSelection, { rotation: deg });
+    }
+  };
+
+  const handleFlipPatchH = async () => {
+    if (selectedPatchIds.length > 0) {
+      const updated = patches.map((p) =>
+        selectedPatchIds.includes(p.id) ? { ...p, flipH: !p.flipH } : p
+      );
+      updatePatchesWithHistory(updated, cutMasks);
+      return;
+    }
+    if (regionSelection && regionSelection.width >= 2 && regionSelection.height >= 2) {
+      await handleLiftRegion(regionSelection, { flipH: true });
+    }
+  };
+
+  const handleFlipPatchV = async () => {
+    if (selectedPatchIds.length > 0) {
+      const updated = patches.map((p) =>
+        selectedPatchIds.includes(p.id) ? { ...p, flipV: !p.flipV } : p
+      );
+      updatePatchesWithHistory(updated, cutMasks);
+      return;
+    }
+    if (regionSelection && regionSelection.width >= 2 && regionSelection.height >= 2) {
+      await handleLiftRegion(regionSelection, { flipV: true });
+    }
+  };
+
+  const handleDeleteSelectedPatches = () => {
+    if (selectedPatchIds.length === 0) return;
+    const remaining = patches.filter((p) => !selectedPatchIds.includes(p.id));
+    updatePatchesWithHistory(remaining, cutMasks);
+    setSelectedPatchIds([]);
+    showToast('Deleted selected cutout', 'success');
   };
 
   // Keyboard shortcuts (Delete, Ctrl+A, Undo, Redo, Nudge)
@@ -203,11 +677,41 @@ export const App: React.FC = () => {
         return;
       }
 
-      // Delete / Backspace: Delete selected
+      // Delete / Backspace: Delete selected labels, shapes, or image patches
       if (e.key === 'Delete' || e.key === 'Backspace') {
         if (selectedIds.length > 0) {
           e.preventDefault();
           handleBatchDelete();
+        } else if (selectedShapeIds.length > 0) {
+          e.preventDefault();
+          handleDeleteSelectedShapes();
+        } else if (selectedPatchIds.length > 0) {
+          e.preventDefault();
+          handleDeleteSelectedPatches();
+        }
+      }
+
+      // Ctrl/Cmd + X: Cut selected region/patch
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'x') {
+        if (regionSelection || selectedPatchIds.length > 0) {
+          e.preventDefault();
+          handleCutRegion();
+        }
+      }
+
+      // Ctrl/Cmd + C: Copy selected region/patch
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
+        if (regionSelection || selectedPatchIds.length > 0) {
+          e.preventDefault();
+          handleCopyRegion();
+        }
+      }
+
+      // Ctrl/Cmd + V: Paste copied region/patch
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') {
+        if (clipboardPatch) {
+          e.preventDefault();
+          handlePasteRegion();
         }
       }
 
@@ -221,6 +725,9 @@ export const App: React.FC = () => {
       if (e.key === 'Escape') {
         e.preventDefault();
         setSelectedIds([]);
+        setSelectedShapeIds([]);
+        setSelectedPatchIds([]);
+        setRegionSelection(null);
       }
 
       // Ctrl/Cmd + Z: Undo
@@ -260,7 +767,7 @@ export const App: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIds, labels, strokes, canUndo, canRedo, historyIndex, history]);
+  }, [selectedIds, selectedShapeIds, selectedPatchIds, regionSelection, clipboardPatch, labels, strokes, shapes, patches, cutMasks, canUndo, canRedo, historyIndex, history]);
 
   // Fit image to screen
   const handleFitToScreen = () => {
@@ -280,17 +787,109 @@ export const App: React.FC = () => {
     setZoom({ scale: 1, panX: 60, panY: 40 });
   };
 
-  // Image upload
+  // Add a new image as a separate editing tab without losing the current image or its edits
+  const handleAddNewImage = async (file: File) => {
+    const currentSnapshot = getCurrentDocSnapshot();
+    const preservedDocs = documents.some((d) => d.id === activeDocId)
+      ? documents.map((d) => (d.id === activeDocId ? currentSnapshot : d))
+      : imageUrl
+      ? [...documents, currentSnapshot]
+      : [...documents];
+
+    const newDocId = `doc-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+
+    try {
+      showToast('Adding new image...', 'success');
+      const data = await uploadImageToServer(file);
+      const fitZoom = computeFitZoom(data.width, data.height);
+      const newDoc: ImageDocument = {
+        id: newDocId,
+        imageName: data.originalName,
+        imageUrl: data.url,
+        imageWidth: data.width,
+        imageHeight: data.height,
+        imageBlob: null,
+        labels: [],
+        strokes: [],
+        history: [{ labels: [], strokes: [] }],
+        historyIndex: 0,
+        zoom: fitZoom,
+        updatedAt: Date.now(),
+      };
+      setDocuments([...preservedDocs, newDoc]);
+      setActiveDocId(newDoc.id);
+      applyDocumentToEditor(newDoc);
+      showToast(`Added "${data.originalName}" in new tab`, 'success');
+    } catch {
+      const localUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const fitZoom = computeFitZoom(img.naturalWidth, img.naturalHeight);
+        const newDoc: ImageDocument = {
+          id: newDocId,
+          imageName: file.name,
+          imageUrl: localUrl,
+          imageWidth: img.naturalWidth,
+          imageHeight: img.naturalHeight,
+          imageBlob: file,
+          labels: [],
+          strokes: [],
+          history: [{ labels: [], strokes: [] }],
+          historyIndex: 0,
+          zoom: fitZoom,
+          updatedAt: Date.now(),
+        };
+        setDocuments([...preservedDocs, newDoc]);
+        setActiveDocId(newDoc.id);
+        applyDocumentToEditor(newDoc);
+        showToast(`Added "${file.name}" in new tab`, 'success');
+      };
+      img.src = localUrl;
+    }
+  };
+
+  // Switch between open image tabs without losing any edits
+  const handleSwitchDocument = (targetId: string) => {
+    if (targetId === activeDocId) return;
+    const currentSnapshot = getCurrentDocSnapshot();
+    const updatedDocs = documents.map((d) => (d.id === activeDocId ? currentSnapshot : d));
+    const targetDoc = updatedDocs.find((d) => d.id === targetId);
+    if (!targetDoc) return;
+
+    setDocuments(updatedDocs);
+    setActiveDocId(targetId);
+    applyDocumentToEditor(targetDoc);
+  };
+
+  // Close an image tab (keeps at least 1 tab open)
+  const handleCloseDocument = (targetId: string) => {
+    if (documents.length <= 1) return;
+    const currentSnapshot = getCurrentDocSnapshot();
+    const updatedDocs = documents
+      .map((d) => (d.id === activeDocId ? currentSnapshot : d))
+      .filter((d) => d.id !== targetId);
+
+    setDocuments(updatedDocs);
+    if (targetId === activeDocId && updatedDocs.length > 0) {
+      const nextDoc = updatedDocs[updatedDocs.length - 1];
+      setActiveDocId(nextDoc.id);
+      applyDocumentToEditor(nextDoc);
+    }
+  };
+
+  // Image upload (updates current tab's image)
   const handleUploadFile = async (file: File) => {
     try {
       showToast('Uploading image...', 'success');
       const data = await uploadImageToServer(file);
+      localImageBlobRef.current = null;
       setImageName(data.originalName);
       setImageUrl(data.url);
       setImageWidth(data.width);
       setImageHeight(data.height);
       showToast(`Loaded ${data.originalName} (${data.width}×${data.height}px)`, 'success');
     } catch (err: any) {
+      localImageBlobRef.current = file;
       const localUrl = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
@@ -306,6 +905,7 @@ export const App: React.FC = () => {
 
   // Select a preset sample diagram
   const handleSelectSample = (sample: SampleImageInfo) => {
+    localImageBlobRef.current = null;
     setImageName(sample.name);
     setImageUrl(sample.svgDataUrl);
     setImageWidth(sample.width);
@@ -339,8 +939,15 @@ export const App: React.FC = () => {
     }));
 
     setStrokes([]);
-    updateLabelsWithHistory(newLabels);
+    setShapes([]);
+    setPatches([]);
+    setCutMasks([]);
+    setLabels(newLabels);
+    pushHistory(newLabels, [], [], [], []);
     setSelectedIds([]);
+    setSelectedShapeIds([]);
+    setSelectedPatchIds([]);
+    setRegionSelection(null);
     showToast(`Loaded diagram: ${sample.name}`, 'success');
   };
 
@@ -656,7 +1263,11 @@ export const App: React.FC = () => {
         imageUrl,
         labels,
         strokes,
-        'png'
+        'png',
+        0.95,
+        shapes,
+        patches,
+        cutMasks
       );
       const filename = `labelled-${imageName.replace(/\.[^/.]+$/, '')}.png`;
       downloadDataUrl(dataUrl, filename);
@@ -681,7 +1292,10 @@ export const App: React.FC = () => {
         imageHeight,
         labels,
         strokes,
-        'png'
+        'png',
+        shapes,
+        patches,
+        cutMasks
       );
       const filename = `server-labelled-${imageName.replace(/\.[^/.]+$/, '')}.png`;
       downloadDataUrl(result.dataUrl, filename);
@@ -729,7 +1343,92 @@ export const App: React.FC = () => {
         onBrushOpacityChange={setBrushOpacity}
         drawingStrokesCount={strokes.length}
         onClearDrawings={handleClearDrawings}
+        shapeType={shapeType}
+        onShapeTypeChange={setShapeType}
+        shapeColor={shapeColor}
+        onShapeColorChange={handleShapeColorChange}
+        shapeStrokeWidth={shapeStrokeWidth}
+        onShapeStrokeWidthChange={handleShapeStrokeWidthChange}
+        selectedShapeCount={selectedShapeIds.length}
+        onDeleteSelectedShapes={handleDeleteSelectedShapes}
+        hasRegionSelection={Boolean(regionSelection && regionSelection.width >= 2 && regionSelection.height >= 2)}
+        selectedPatchCount={selectedPatchIds.length}
+        hasClipboardPatch={Boolean(clipboardPatch)}
+        onCutRegion={handleCutRegion}
+        onCopyRegion={handleCopyRegion}
+        onPasteRegion={handlePasteRegion}
+        onRotatePatch={handleRotatePatch}
+        onFlipPatchH={handleFlipPatchH}
+        onFlipPatchV={handleFlipPatchV}
+        onDeleteSelectedPatches={handleDeleteSelectedPatches}
       />
+
+      {/* Multi-Image Tabs Bar + Add New Image */}
+      <div className="h-9 bg-slate-900/90 border-b border-slate-800 px-3 flex items-center gap-1.5 overflow-x-auto shrink-0 select-none">
+        {documents.map((doc) => {
+          const isActive = doc.id === activeDocId;
+          const displayName = isActive ? imageName : doc.imageName;
+          const editCount = isActive
+            ? labels.length + strokes.length + shapes.length
+            : (doc.labels?.length || 0) + (doc.strokes?.length || 0) + (doc.shapes?.length || 0);
+
+          return (
+            <div
+              key={doc.id}
+              onClick={() => handleSwitchDocument(doc.id)}
+              className={`group flex items-center gap-1.5 px-2.5 py-1 rounded text-xs cursor-pointer border transition-colors max-w-[200px] shrink-0 ${
+                isActive
+                  ? 'bg-slate-800 text-sky-300 border-sky-500/50 font-medium'
+                  : 'bg-slate-950/60 text-slate-400 border-slate-800 hover:text-slate-200 hover:bg-slate-800/60'
+              }`}
+              title={displayName}
+            >
+              <ImageIcon className="w-3 h-3 shrink-0 text-sky-400" />
+              <span className="truncate">{displayName}</span>
+              {editCount > 0 && (
+                <span className="text-[10px] px-1 rounded bg-slate-900 text-slate-400 font-mono">
+                  {editCount}
+                </span>
+              )}
+              {documents.length > 1 && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCloseDocument(doc.id);
+                  }}
+                  className="p-0.5 rounded hover:bg-slate-700 text-slate-500 hover:text-rose-400 transition-colors"
+                  title="Close image tab"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+          );
+        })}
+
+        <input
+          type="file"
+          ref={newImageInputRef}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) {
+              handleAddNewImage(file);
+              e.target.value = '';
+            }
+          }}
+          accept="image/*"
+          className="hidden"
+        />
+
+        <button
+          onClick={() => newImageInputRef.current?.click()}
+          className="flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-700/60 transition-colors shrink-0"
+          title="Open another image in a new tab without losing current image or edits"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          <span>Add New Image</span>
+        </button>
+      </div>
 
       {/* Main Workspace: Left Sidebar + Center Canvas */}
       <div className="flex-1 flex overflow-hidden">
@@ -855,6 +1554,21 @@ export const App: React.FC = () => {
             brushOpacity={brushOpacity}
             strokes={strokes}
             onStrokesChange={updateStrokesWithHistory}
+            shapeType={shapeType}
+            shapeColor={shapeColor}
+            shapeStrokeWidth={shapeStrokeWidth}
+            shapes={shapes}
+            selectedShapeIds={selectedShapeIds}
+            onShapesChange={updateShapesWithHistory}
+            onSelectShapes={setSelectedShapeIds}
+            patches={patches}
+            cutMasks={cutMasks}
+            selectedPatchIds={selectedPatchIds}
+            regionSelection={regionSelection}
+            onPatchesChange={(next) => updatePatchesWithHistory(next, cutMasks)}
+            onSelectPatches={setSelectedPatchIds}
+            onRegionSelectionChange={setRegionSelection}
+            onLiftRegion={handleLiftRegion}
           />
         </div>
       </div>

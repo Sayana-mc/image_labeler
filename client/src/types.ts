@@ -76,7 +76,50 @@ export interface ZoomState {
 
 export type BatchAlignType = 'left' | 'center-x' | 'right' | 'top' | 'center-y' | 'bottom' | 'distribute-x' | 'distribute-y';
 
-export type ActiveTool = 'select' | 'brush' | 'eraser';
+export type ActiveTool = 'select' | 'brush' | 'eraser' | 'shape' | 'region';
+
+export interface CutMaskItem {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface ImagePatchItem {
+  id: string;
+  imageDataUrl: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rotation?: number; // 0, 90, 180, 270 (or any angle)
+  flipH?: boolean;
+  flipV?: boolean;
+  zIndex: number;
+  visible?: boolean;
+}
+
+export type ShapeType = 'line' | 'arrow' | 'rectangle' | 'square' | 'circle' | 'ellipse';
+
+export interface ShapeItem {
+  id: string;
+  type: ShapeType;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  x1?: number;
+  y1?: number;
+  x2?: number;
+  y2?: number;
+  color: string;
+  strokeWidth: number;
+  fillColor?: string;
+  rotation?: number;
+  zIndex: number;
+  visible?: boolean;
+}
 
 export interface DrawingStroke {
   id: string;

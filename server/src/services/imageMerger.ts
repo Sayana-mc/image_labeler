@@ -111,8 +111,35 @@ export async function mergeLabelsWithImage(req: MergeRequest, uploadsDir: string
   const width = oriented.info.width || req.imageWidth || 1200;
   const height = oriented.info.height || req.imageHeight || 800;
 
-  // Build SVG overlay containing drawings, labels and pointer lines
+  // Build SVG overlay containing cutMasks, patches, drawings, shapes, labels and pointer lines
   const svgElements: string[] = [];
+
+  // 0a. Draw cut-out masks
+  if (req.cutMasks && req.cutMasks.length > 0) {
+    for (const mask of req.cutMasks) {
+      svgElements.push(`
+        <rect x="${mask.x}" y="${mask.y}" width="${mask.width}" height="${mask.height}" fill="#ffffff" />
+      `);
+    }
+  }
+
+  // 0b. Draw transformed image patches
+  if (req.patches && req.patches.length > 0) {
+    const sortedPatches = [...req.patches].sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0));
+    for (const patch of sortedPatches) {
+      if (patch.visible === false) continue;
+      const cx = patch.x + patch.width / 2;
+      const cy = patch.y + patch.height / 2;
+      const rot = patch.rotation || 0;
+      const sx = patch.flipH ? -1 : 1;
+      const sy = patch.flipV ? -1 : 1;
+      svgElements.push(`
+        <g transform="translate(${cx}, ${cy}) rotate(${rot}) scale(${sx}, ${sy}) translate(${-patch.width / 2}, ${-patch.height / 2})">
+          <image href="${escapeXml(patch.imageDataUrl)}" x="0" y="0" width="${patch.width}" height="${patch.height}" preserveAspectRatio="none" />
+        </g>
+      `);
+    }
+  }
 
   // 1. Draw brush & eraser strokes
   if (req.strokes && req.strokes.length > 0) {
@@ -130,6 +157,66 @@ export async function mergeLabelsWithImage(req: MergeRequest, uploadsDir: string
           <path d="${pathData}" fill="none" stroke="${stroke.color}"
                 stroke-width="${stroke.size}" stroke-opacity="${stroke.opacity ?? 1}"
                 stroke-linecap="round" stroke-linejoin="round" />
+        `);
+      }
+    }
+  }
+
+  // 1b. Draw shapes (on top of brush strokes, below labels)
+  if (req.shapes && req.shapes.length > 0) {
+    const sortedShapes = [...req.shapes].sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0));
+    for (const shape of sortedShapes) {
+      if (shape.visible === false) continue;
+      const color = shape.color || '#ef4444';
+      const strokeWidth = shape.strokeWidth || 2;
+      const rotation = shape.rotation || 0;
+      const fill = shape.fillColor && shape.fillColor !== 'transparent' ? shape.fillColor : 'none';
+
+      let cx = shape.x + shape.width / 2;
+      let cy = shape.y + shape.height / 2;
+      if (
+        (shape.type === 'line' || shape.type === 'arrow') &&
+        shape.x1 !== undefined &&
+        shape.y1 !== undefined &&
+        shape.x2 !== undefined &&
+        shape.y2 !== undefined
+      ) {
+        cx = (shape.x1 + shape.x2) / 2;
+        cy = (shape.y1 + shape.y2) / 2;
+      }
+
+      const transform = rotation !== 0 ? `transform="rotate(${rotation} ${cx} ${cy})"` : '';
+
+      if (shape.type === 'line' || shape.type === 'arrow') {
+        const x1 = shape.x1 ?? shape.x;
+        const y1 = shape.y1 ?? shape.y;
+        const x2 = shape.x2 ?? shape.x + shape.width;
+        const y2 = shape.y2 ?? shape.y + shape.height;
+
+        let arrowSvg = '';
+        if (shape.type === 'arrow') {
+          const arrow = calculateArrowhead({ x: x1, y: y1 }, { x: x2, y: y2 }, 10 + strokeWidth * 1.8);
+          const polyPoints = arrow.map((p) => `${p.x},${p.y}`).join(' ');
+          arrowSvg = `<polygon points="${polyPoints}" fill="${color}" />`;
+        }
+
+        svgElements.push(`
+          <g ${transform}>
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" />
+            ${arrowSvg}
+          </g>
+        `);
+      } else if (shape.type === 'rectangle' || shape.type === 'square') {
+        svgElements.push(`
+          <rect ${transform} x="${shape.x}" y="${shape.y}" width="${Math.max(shape.width, 1)}" height="${Math.max(shape.height, 1)}"
+                fill="${fill}" stroke="${color}" stroke-width="${strokeWidth}" stroke-linejoin="miter" />
+        `);
+      } else if (shape.type === 'circle' || shape.type === 'ellipse') {
+        const rx = Math.max(shape.width / 2, 0.5);
+        const ry = Math.max(shape.height / 2, 0.5);
+        svgElements.push(`
+          <ellipse ${transform} cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"
+                   fill="${fill}" stroke="${color}" stroke-width="${strokeWidth}" />
         `);
       }
     }
