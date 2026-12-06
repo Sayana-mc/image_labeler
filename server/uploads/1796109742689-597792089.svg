@@ -1,0 +1,512 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <defs>
+    <style type="text/css">
+      .bg { fill: #FFFFFF; }
+      .border-thick { fill: none; stroke: #000000; stroke-width: 0.45; stroke-linecap: square; stroke-linejoin: miter; }
+      .line-med { fill: none; stroke: #000000; stroke-width: 0.30; stroke-linecap: square; stroke-linejoin: miter; }
+      .line-thin { fill: none; stroke: #000000; stroke-width: 0.22; stroke-linecap: square; stroke-linejoin: miter; }
+      .line-dashed { fill: none; stroke: #000000; stroke-width: 0.25; stroke-dasharray: 1.5, 1.2; }
+      .txt-en { font-family: "Liberation Sans", "DejaVu Sans", Arial, Helvetica, sans-serif; fill: #000000; }
+      .txt-jp { font-family: "Noto Sans CJK JP", "IPAGothic", "TakaoPGothic", "VL Gothic", "DejaVu Sans", sans-serif; fill: #000000; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="210" height="297" class="bg" />
+
+  
+  <rect x="10" y="10" width="190" height="277" class="border-thick" />
+
+  
+  <line x1="23" y1="10" x2="23" y2="262" class="line-med" />
+  <line x1="21.4" y1="22.40" x2="23.0" y2="22.40" class="line-thin" />
+  <line x1="21.4" y1="27.20" x2="23.0" y2="27.20" class="line-thin" />
+  <line x1="20.2" y1="32.00" x2="23.0" y2="32.00" class="line-med" />
+  <text x="18.8" y="32.90" class="txt-en" font-size="2.5" text-anchor="end">10</text>
+  <line x1="21.4" y1="36.80" x2="23.0" y2="36.80" class="line-thin" />
+  <line x1="21.4" y1="41.60" x2="23.0" y2="41.60" class="line-thin" />
+  <line x1="21.4" y1="46.40" x2="23.0" y2="46.40" class="line-thin" />
+  <line x1="21.4" y1="51.20" x2="23.0" y2="51.20" class="line-thin" />
+  <line x1="20.2" y1="56.00" x2="23.0" y2="56.00" class="line-med" />
+  <text x="18.8" y="56.90" class="txt-en" font-size="2.5" text-anchor="end">20</text>
+  <line x1="21.4" y1="60.80" x2="23.0" y2="60.80" class="line-thin" />
+  <line x1="21.4" y1="65.60" x2="23.0" y2="65.60" class="line-thin" />
+  <line x1="21.4" y1="70.40" x2="23.0" y2="70.40" class="line-thin" />
+  <line x1="21.4" y1="75.20" x2="23.0" y2="75.20" class="line-thin" />
+  <line x1="20.2" y1="80.00" x2="23.0" y2="80.00" class="line-med" />
+  <text x="18.8" y="80.90" class="txt-en" font-size="2.5" text-anchor="end">30</text>
+  <line x1="21.4" y1="84.80" x2="23.0" y2="84.80" class="line-thin" />
+  <line x1="21.4" y1="89.60" x2="23.0" y2="89.60" class="line-thin" />
+  <line x1="21.4" y1="94.40" x2="23.0" y2="94.40" class="line-thin" />
+  <line x1="21.4" y1="99.20" x2="23.0" y2="99.20" class="line-thin" />
+  <line x1="20.2" y1="104.00" x2="23.0" y2="104.00" class="line-med" />
+  <text x="18.8" y="104.90" class="txt-en" font-size="2.5" text-anchor="end">40</text>
+  <line x1="21.4" y1="108.80" x2="23.0" y2="108.80" class="line-thin" />
+  <line x1="21.4" y1="113.60" x2="23.0" y2="113.60" class="line-thin" />
+  <line x1="21.4" y1="118.40" x2="23.0" y2="118.40" class="line-thin" />
+  <line x1="21.4" y1="123.20" x2="23.0" y2="123.20" class="line-thin" />
+  <line x1="20.2" y1="128.00" x2="23.0" y2="128.00" class="line-med" />
+  <text x="18.8" y="128.90" class="txt-en" font-size="2.5" text-anchor="end">50</text>
+  <line x1="21.4" y1="132.80" x2="23.0" y2="132.80" class="line-thin" />
+  <line x1="21.4" y1="137.60" x2="23.0" y2="137.60" class="line-thin" />
+  <line x1="21.4" y1="142.40" x2="23.0" y2="142.40" class="line-thin" />
+  <line x1="21.4" y1="147.20" x2="23.0" y2="147.20" class="line-thin" />
+  <line x1="20.2" y1="152.00" x2="23.0" y2="152.00" class="line-med" />
+  <text x="18.8" y="152.90" class="txt-en" font-size="2.5" text-anchor="end">60</text>
+  <line x1="21.4" y1="156.80" x2="23.0" y2="156.80" class="line-thin" />
+  <line x1="21.4" y1="161.60" x2="23.0" y2="161.60" class="line-thin" />
+  <line x1="21.4" y1="166.40" x2="23.0" y2="166.40" class="line-thin" />
+  <line x1="21.4" y1="171.20" x2="23.0" y2="171.20" class="line-thin" />
+  <line x1="20.2" y1="176.00" x2="23.0" y2="176.00" class="line-med" />
+  <text x="18.8" y="176.90" class="txt-en" font-size="2.5" text-anchor="end">70</text>
+  <line x1="21.4" y1="180.80" x2="23.0" y2="180.80" class="line-thin" />
+  <line x1="21.4" y1="185.60" x2="23.0" y2="185.60" class="line-thin" />
+  <line x1="21.4" y1="190.40" x2="23.0" y2="190.40" class="line-thin" />
+  <line x1="21.4" y1="195.20" x2="23.0" y2="195.20" class="line-thin" />
+  <line x1="20.2" y1="200.00" x2="23.0" y2="200.00" class="line-med" />
+  <text x="18.8" y="200.90" class="txt-en" font-size="2.5" text-anchor="end">80</text>
+  <line x1="21.4" y1="204.80" x2="23.0" y2="204.80" class="line-thin" />
+  <line x1="21.4" y1="209.60" x2="23.0" y2="209.60" class="line-thin" />
+
+  
+  <text x="58.5" y="17.5" class="txt-en" font-size="2.6" text-anchor="middle" letter-spacing="0.15">OPERATOR'S PANEL</text>
+  <text x="58.5" y="20.7" class="txt-en" font-size="2.6" text-anchor="middle" letter-spacing="0.15">CONNECTION UNIT</text>
+  <text x="58.5" y="24.0" class="txt-jp" font-size="2.5" text-anchor="middle">操作盤コネクションユニット</text>
+
+  <text x="108" y="21.0" class="txt-en" font-size="2.6" text-anchor="middle" letter-spacing="0.15">DC24V</text>
+
+  <text x="147" y="20.0" class="txt-en" font-size="2.5" text-anchor="middle">[C2]</text>
+  <text x="147" y="23.2" class="txt-en" font-size="2.5" text-anchor="middle">N102</text>
+
+  
+  <rect x="41" y="25.5" width="35" height="221.5" class="line-med" />
+
+  
+  <text x="74.2" y="29.3" class="txt-en" font-size="2.3" text-anchor="end">CONNECTOR</text>
+  <text x="74.2" y="32.2" class="txt-jp" font-size="2.2" text-anchor="end">コネクタ CMB3</text>
+
+  
+  <line x1="147" y1="24.8" x2="147" y2="245" class="line-med" />
+
+  
+  <text x="31.5" y="37.40" class="txt-en" font-size="2.5" text-anchor="middle">GP1</text>
+  <rect x="45.5" y="33.70" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="37.55" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y103.0</text>
+  <line x1="62.5" y1="36.50" x2="76.0" y2="36.50" class="line-med" />
+  <text x="74.3" y="35.40" class="txt-en" font-size="2.3" text-anchor="end">26</text>
+  <polyline points="74.6,35.00 76.0,36.50 74.6,38.00" class="line-med" />
+  <polyline points="76.0,35.00 77.4,36.50 76.0,38.00" class="line-med" />
+  <text x="86.0" y="35.60" class="txt-en" font-size="2.3" text-anchor="middle">9751</text>
+  <line x1="77.4" y1="36.50" x2="130.50" y2="36.50" class="line-med" />
+  <circle cx="133.50" cy="36.50" r="3.00" class="line-med" />
+  <line x1="131.38" y1="34.38" x2="135.62" y2="38.62" class="line-med" />
+  <line x1="131.38" y1="38.62" x2="135.62" y2="34.38" class="line-med" />
+  <circle cx="128.80" cy="32.90" r="1.45" class="line-thin" />
+  <text x="128.80" y="33.65" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="33.00" class="txt-en" font-size="2.3" text-anchor="middle">HL125</text>
+  <text x="129.30" y="35.70" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="36.50" x2="147.0" y2="36.50" class="line-med" />
+  <circle cx="147.0" cy="36.50" r="0.55" fill="#000000" />
+  <text x="150.5" y="35.70" class="txt-en" font-size="2.4" text-anchor="start">HIGH SPEED</text>
+  <text x="150.5" y="38.80" class="txt-jp" font-size="2.3" text-anchor="start">高速</text>
+
+  
+  <text x="31.5" y="49.20" class="txt-en" font-size="2.5" text-anchor="middle">GP2</text>
+  <rect x="45.5" y="45.50" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="49.35" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y103.5</text>
+  <line x1="62.5" y1="48.30" x2="76.0" y2="48.30" class="line-med" />
+  <text x="74.3" y="47.20" class="txt-en" font-size="2.3" text-anchor="end">11</text>
+  <polyline points="74.6,46.80 76.0,48.30 74.6,49.80" class="line-med" />
+  <polyline points="76.0,46.80 77.4,48.30 76.0,49.80" class="line-med" />
+  <text x="86.0" y="47.40" class="txt-en" font-size="2.3" text-anchor="middle">9756</text>
+  <line x1="77.4" y1="48.30" x2="102.90" y2="48.30" class="line-med" />
+  <circle cx="104.00" cy="48.30" r="1.1" class="line-thin" />
+  <line x1="102.70" y1="49.60" x2="105.30" y2="47.00" class="line-thin" />
+
+  
+  <text x="31.5" y="61.00" class="txt-en" font-size="2.5" text-anchor="middle">GP3</text>
+  <rect x="45.5" y="57.30" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="61.15" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y102.7</text>
+  <line x1="62.5" y1="60.10" x2="76.0" y2="60.10" class="line-med" />
+  <text x="74.3" y="59.00" class="txt-en" font-size="2.3" text-anchor="end">9</text>
+  <polyline points="74.6,58.60 76.0,60.10 74.6,61.60" class="line-med" />
+  <polyline points="76.0,58.60 77.4,60.10 76.0,61.60" class="line-med" />
+  <text x="86.0" y="59.20" class="txt-en" font-size="2.3" text-anchor="middle">9738</text>
+  <line x1="77.4" y1="60.10" x2="130.50" y2="60.10" class="line-med" />
+  <circle cx="133.50" cy="60.10" r="3.00" class="line-med" />
+  <line x1="131.38" y1="57.98" x2="135.62" y2="62.22" class="line-med" />
+  <line x1="131.38" y1="62.22" x2="135.62" y2="57.98" class="line-med" />
+  <circle cx="128.80" cy="56.50" r="1.45" class="line-thin" />
+  <text x="128.80" y="57.25" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="56.60" class="txt-en" font-size="2.3" text-anchor="middle">H124</text>
+  <text x="129.30" y="59.30" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="60.10" x2="147.0" y2="60.10" class="line-med" />
+  <circle cx="147.0" cy="60.10" r="0.55" fill="#000000" />
+  <text x="150.5" y="59.30" class="txt-en" font-size="2.4" text-anchor="start">SPINDLE NEUTRAL</text>
+  <text x="150.5" y="62.40" class="txt-jp" font-size="2.3" text-anchor="start">主軸空転</text>
+
+  
+  <text x="31.5" y="72.80" class="txt-en" font-size="2.5" text-anchor="middle">GP4</text>
+  <rect x="45.5" y="69.10" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="72.95" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y102.5</text>
+  <line x1="62.5" y1="71.90" x2="76.0" y2="71.90" class="line-med" />
+  <text x="74.3" y="70.80" class="txt-en" font-size="2.3" text-anchor="end">8</text>
+  <polyline points="74.6,70.40 76.0,71.90 74.6,73.40" class="line-med" />
+  <polyline points="76.0,70.40 77.4,71.90 76.0,73.40" class="line-med" />
+  <text x="86.0" y="71.00" class="txt-en" font-size="2.3" text-anchor="middle">9736</text>
+  <line x1="77.4" y1="71.90" x2="130.50" y2="71.90" class="line-med" />
+  <circle cx="133.50" cy="71.90" r="3.00" class="line-med" />
+  <line x1="131.38" y1="69.78" x2="135.62" y2="74.02" class="line-med" />
+  <line x1="131.38" y1="74.02" x2="135.62" y2="69.78" class="line-med" />
+  <circle cx="128.80" cy="68.30" r="1.45" class="line-thin" />
+  <text x="128.80" y="69.05" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="68.40" class="txt-en" font-size="2.3" text-anchor="middle">HL122</text>
+  <text x="129.30" y="71.10" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="71.90" x2="147.0" y2="71.90" class="line-med" />
+  <circle cx="147.0" cy="71.90" r="0.55" fill="#000000" />
+  <text x="150.5" y="71.10" class="txt-en" font-size="2.4" text-anchor="start">HOME</text>
+  <text x="150.5" y="74.20" class="txt-jp" font-size="2.3" text-anchor="start">原点</text>
+
+  
+  <text x="31.5" y="84.60" class="txt-en" font-size="2.5" text-anchor="middle">GP5</text>
+  <rect x="45.5" y="80.90" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="84.75" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y102.6</text>
+  <line x1="62.5" y1="83.70" x2="76.0" y2="83.70" class="line-med" />
+  <text x="74.3" y="82.60" class="txt-en" font-size="2.3" text-anchor="end">41</text>
+  <polyline points="74.6,82.20 76.0,83.70 74.6,85.20" class="line-med" />
+  <polyline points="76.0,82.20 77.4,83.70 76.0,85.20" class="line-med" />
+  <text x="86.0" y="82.80" class="txt-en" font-size="2.3" text-anchor="middle">9737</text>
+  <line x1="77.4" y1="83.70" x2="130.50" y2="83.70" class="line-med" />
+  <circle cx="133.50" cy="83.70" r="3.00" class="line-med" />
+  <line x1="131.38" y1="81.58" x2="135.62" y2="85.82" class="line-med" />
+  <line x1="131.38" y1="85.82" x2="135.62" y2="81.58" class="line-med" />
+  <circle cx="128.80" cy="80.10" r="1.45" class="line-thin" />
+  <text x="128.80" y="80.85" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="80.20" class="txt-en" font-size="2.3" text-anchor="middle">HL123</text>
+  <text x="129.30" y="82.90" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="83.70" x2="147.0" y2="83.70" class="line-med" />
+  <circle cx="147.0" cy="83.70" r="0.55" fill="#000000" />
+  <text x="150.5" y="82.90" class="txt-en" font-size="2.4" text-anchor="start">OVERRIDE 100%</text>
+  <text x="150.5" y="86.00" class="txt-jp" font-size="2.3" text-anchor="start">オーバーライド 100%</text>
+
+  
+  <text x="31.5" y="96.40" class="txt-en" font-size="2.5" text-anchor="middle">GP6</text>
+  <rect x="45.5" y="92.70" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="96.55" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y102.3</text>
+  <line x1="62.5" y1="95.50" x2="76.0" y2="95.50" class="line-med" />
+  <text x="74.3" y="94.40" class="txt-en" font-size="2.3" text-anchor="end">25</text>
+  <polyline points="74.6,94.00 76.0,95.50 74.6,97.00" class="line-med" />
+  <polyline points="76.0,94.00 77.4,95.50 76.0,97.00" class="line-med" />
+  <text x="86.0" y="94.60" class="txt-en" font-size="2.3" text-anchor="middle">9734</text>
+  <line x1="77.4" y1="95.50" x2="130.50" y2="95.50" class="line-med" />
+  <circle cx="133.50" cy="95.50" r="3.00" class="line-med" />
+  <line x1="131.38" y1="93.38" x2="135.62" y2="97.62" class="line-med" />
+  <line x1="131.38" y1="97.62" x2="135.62" y2="93.38" class="line-med" />
+  <circle cx="128.80" cy="91.90" r="1.45" class="line-thin" />
+  <text x="128.80" y="92.65" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="92.00" class="txt-en" font-size="2.3" text-anchor="middle">HL120</text>
+  <text x="129.30" y="94.70" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="95.50" x2="147.0" y2="95.50" class="line-med" />
+  <circle cx="147.0" cy="95.50" r="0.55" fill="#000000" />
+  <text x="150.5" y="94.70" class="txt-en" font-size="2.4" text-anchor="start">CYCLE START</text>
+  <text x="150.5" y="97.80" class="txt-jp" font-size="2.3" text-anchor="start">サイクルスタート</text>
+
+  
+  <text x="31.5" y="108.20" class="txt-en" font-size="2.5" text-anchor="middle">GP7</text>
+  <rect x="45.5" y="104.50" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="108.35" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y102.4</text>
+  <line x1="62.5" y1="107.30" x2="76.0" y2="107.30" class="line-med" />
+  <text x="74.3" y="106.20" class="txt-en" font-size="2.3" text-anchor="end">40</text>
+  <polyline points="74.6,105.80 76.0,107.30 74.6,108.80" class="line-med" />
+  <polyline points="76.0,105.80 77.4,107.30 76.0,108.80" class="line-med" />
+  <text x="86.0" y="106.40" class="txt-en" font-size="2.3" text-anchor="middle">9735</text>
+  <line x1="77.4" y1="107.30" x2="130.50" y2="107.30" class="line-med" />
+  <circle cx="133.50" cy="107.30" r="3.00" class="line-med" />
+  <line x1="131.38" y1="105.18" x2="135.62" y2="109.42" class="line-med" />
+  <line x1="131.38" y1="109.42" x2="135.62" y2="105.18" class="line-med" />
+  <circle cx="128.80" cy="103.70" r="1.45" class="line-thin" />
+  <text x="128.80" y="104.45" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="103.80" class="txt-en" font-size="2.3" text-anchor="middle">HL121</text>
+  <text x="129.30" y="106.50" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="107.30" x2="147.0" y2="107.30" class="line-med" />
+  <circle cx="147.0" cy="107.30" r="0.55" fill="#000000" />
+  <text x="150.5" y="106.50" class="txt-en" font-size="2.4" text-anchor="start">FEED HOLD</text>
+  <text x="150.5" y="109.60" class="txt-jp" font-size="2.3" text-anchor="start">フィードホールド</text>
+
+  
+  <text x="31.5" y="120.00" class="txt-en" font-size="2.5" text-anchor="middle">GP8</text>
+  <rect x="45.5" y="116.30" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="120.15" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y101.4</text>
+  <line x1="62.5" y1="119.10" x2="76.0" y2="119.10" class="line-med" />
+  <text x="74.3" y="118.00" class="txt-en" font-size="2.3" text-anchor="end">5</text>
+  <polyline points="74.6,117.60 76.0,119.10 74.6,120.60" class="line-med" />
+  <polyline points="76.0,117.60 77.4,119.10 76.0,120.60" class="line-med" />
+  <text x="86.0" y="118.20" class="txt-en" font-size="2.3" text-anchor="middle">9725</text>
+  <line x1="77.4" y1="119.10" x2="130.50" y2="119.10" class="line-med" />
+  <circle cx="133.50" cy="119.10" r="3.00" class="line-med" />
+  <line x1="131.38" y1="116.98" x2="135.62" y2="121.22" class="line-med" />
+  <line x1="131.38" y1="121.22" x2="135.62" y2="116.98" class="line-med" />
+  <circle cx="128.80" cy="115.50" r="1.45" class="line-thin" />
+  <text x="128.80" y="116.25" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="115.60" class="txt-en" font-size="2.3" text-anchor="middle">HL113</text>
+  <text x="129.30" y="118.30" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="119.10" x2="147.0" y2="119.10" class="line-med" />
+  <circle cx="147.0" cy="119.10" r="0.55" fill="#000000" />
+  <text x="150.5" y="118.30" class="txt-en" font-size="2.4" text-anchor="start">OPTIONAL STOP</text>
+  <text x="150.5" y="121.40" class="txt-jp" font-size="2.3" text-anchor="start">オプショナルストップ</text>
+
+  
+  <text x="31.5" y="131.80" class="txt-en" font-size="2.5" text-anchor="middle">GQ1</text>
+  <rect x="45.5" y="128.10" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="131.95" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y101.5</text>
+  <line x1="62.5" y1="130.90" x2="76.0" y2="130.90" class="line-med" />
+  <text x="74.3" y="129.80" class="txt-en" font-size="2.3" text-anchor="end">23</text>
+  <polyline points="74.6,129.40 76.0,130.90 74.6,132.40" class="line-med" />
+  <polyline points="76.0,129.40 77.4,130.90 76.0,132.40" class="line-med" />
+  <text x="86.0" y="130.00" class="txt-en" font-size="2.3" text-anchor="middle">9726</text>
+  <line x1="77.4" y1="130.90" x2="130.50" y2="130.90" class="line-med" />
+  <circle cx="133.50" cy="130.90" r="3.00" class="line-med" />
+  <line x1="131.38" y1="128.78" x2="135.62" y2="133.02" class="line-med" />
+  <line x1="131.38" y1="133.02" x2="135.62" y2="128.78" class="line-med" />
+  <circle cx="128.80" cy="127.30" r="1.45" class="line-thin" />
+  <text x="128.80" y="128.05" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="127.40" class="txt-en" font-size="2.3" text-anchor="middle">HL114</text>
+  <text x="129.30" y="130.10" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="130.90" x2="147.0" y2="130.90" class="line-med" />
+  <circle cx="147.0" cy="130.90" r="0.55" fill="#000000" />
+  <text x="150.5" y="130.10" class="txt-en" font-size="2.4" text-anchor="start">SINGLE BLOCK</text>
+  <text x="150.5" y="133.20" class="txt-jp" font-size="2.3" text-anchor="start">シングルブロック</text>
+
+  
+  <text x="31.5" y="143.60" class="txt-en" font-size="2.5" text-anchor="middle">GQ2</text>
+  <rect x="45.5" y="139.90" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="143.75" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y101.6</text>
+  <line x1="62.5" y1="142.70" x2="76.0" y2="142.70" class="line-med" />
+  <text x="74.3" y="141.60" class="txt-en" font-size="2.3" text-anchor="end">38</text>
+  <polyline points="74.6,141.20 76.0,142.70 74.6,144.20" class="line-med" />
+  <polyline points="76.0,141.20 77.4,142.70 76.0,144.20" class="line-med" />
+  <text x="86.0" y="141.80" class="txt-en" font-size="2.3" text-anchor="middle">9727</text>
+  <line x1="77.4" y1="142.70" x2="130.50" y2="142.70" class="line-med" />
+  <circle cx="133.50" cy="142.70" r="3.00" class="line-med" />
+  <line x1="131.38" y1="140.58" x2="135.62" y2="144.82" class="line-med" />
+  <line x1="131.38" y1="144.82" x2="135.62" y2="140.58" class="line-med" />
+  <circle cx="128.80" cy="139.10" r="1.45" class="line-thin" />
+  <text x="128.80" y="139.85" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="139.20" class="txt-en" font-size="2.3" text-anchor="middle">HL115</text>
+  <text x="129.30" y="141.90" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="142.70" x2="147.0" y2="142.70" class="line-med" />
+  <circle cx="147.0" cy="142.70" r="0.55" fill="#000000" />
+  <text x="150.5" y="141.90" class="txt-en" font-size="2.4" text-anchor="start">DRY RUN</text>
+  <text x="150.5" y="145.00" class="txt-jp" font-size="2.3" text-anchor="start">ドライラン</text>
+
+  
+  <text x="31.5" y="155.40" class="txt-en" font-size="2.5" text-anchor="middle">GQ3</text>
+  <rect x="45.5" y="151.70" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="155.55" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y101.7</text>
+  <line x1="62.5" y1="154.50" x2="76.0" y2="154.50" class="line-med" />
+  <text x="74.3" y="153.40" class="txt-en" font-size="2.3" text-anchor="end">6</text>
+  <polyline points="74.6,153.00 76.0,154.50 74.6,156.00" class="line-med" />
+  <polyline points="76.0,153.00 77.4,154.50 76.0,156.00" class="line-med" />
+  <text x="86.0" y="153.60" class="txt-en" font-size="2.3" text-anchor="middle">9728</text>
+  <line x1="77.4" y1="154.50" x2="130.50" y2="154.50" class="line-med" />
+  <circle cx="133.50" cy="154.50" r="3.00" class="line-med" />
+  <line x1="131.38" y1="152.38" x2="135.62" y2="156.62" class="line-med" />
+  <line x1="131.38" y1="156.62" x2="135.62" y2="152.38" class="line-med" />
+  <circle cx="128.80" cy="150.90" r="1.45" class="line-thin" />
+  <text x="128.80" y="151.65" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="151.00" class="txt-en" font-size="2.3" text-anchor="middle">HL116</text>
+  <text x="129.30" y="153.70" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="154.50" x2="147.0" y2="154.50" class="line-med" />
+  <circle cx="147.0" cy="154.50" r="0.55" fill="#000000" />
+  <text x="150.5" y="153.70" class="txt-en" font-size="2.4" text-anchor="start">BLOCK DELETE 1</text>
+  <text x="150.5" y="156.80" class="txt-jp" font-size="2.3" text-anchor="start">ブロックデリート 1</text>
+
+  
+  <text x="31.5" y="167.20" class="txt-en" font-size="2.5" text-anchor="middle">GQ4</text>
+  <rect x="45.5" y="163.50" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="167.35" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y102.0</text>
+  <line x1="62.5" y1="166.30" x2="76.0" y2="166.30" class="line-med" />
+  <text x="74.3" y="165.20" class="txt-en" font-size="2.3" text-anchor="end">24</text>
+  <polyline points="74.6,164.80 76.0,166.30 74.6,167.80" class="line-med" />
+  <polyline points="76.0,164.80 77.4,166.30 76.0,167.80" class="line-med" />
+  <text x="86.0" y="165.40" class="txt-en" font-size="2.3" text-anchor="middle">9731</text>
+  <line x1="77.4" y1="166.30" x2="130.50" y2="166.30" class="line-med" />
+  <circle cx="133.50" cy="166.30" r="3.00" class="line-med" />
+  <line x1="131.38" y1="164.18" x2="135.62" y2="168.42" class="line-med" />
+  <line x1="131.38" y1="168.42" x2="135.62" y2="164.18" class="line-med" />
+  <circle cx="128.80" cy="162.70" r="1.45" class="line-thin" />
+  <text x="128.80" y="163.45" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="162.80" class="txt-en" font-size="2.3" text-anchor="middle">HL117</text>
+  <text x="129.30" y="165.50" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="166.30" x2="147.0" y2="166.30" class="line-med" />
+  <circle cx="147.0" cy="166.30" r="0.55" fill="#000000" />
+  <text x="150.5" y="165.50" class="txt-en" font-size="2.4" text-anchor="start">BLOCK DELETE 2</text>
+  <text x="150.5" y="168.60" class="txt-jp" font-size="2.3" text-anchor="start">ブロックデリート 2</text>
+
+  
+  <text x="31.5" y="179.00" class="txt-en" font-size="2.5" text-anchor="middle">GQ5</text>
+  <rect x="45.5" y="175.30" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="179.15" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y102.1</text>
+  <line x1="62.5" y1="178.10" x2="76.0" y2="178.10" class="line-med" />
+  <text x="74.3" y="177.00" class="txt-en" font-size="2.3" text-anchor="end">39</text>
+  <polyline points="74.6,176.60 76.0,178.10 74.6,179.60" class="line-med" />
+  <polyline points="76.0,176.60 77.4,178.10 76.0,179.60" class="line-med" />
+  <text x="86.0" y="177.20" class="txt-en" font-size="2.3" text-anchor="middle">9732</text>
+  <line x1="77.4" y1="178.10" x2="130.50" y2="178.10" class="line-med" />
+  <circle cx="133.50" cy="178.10" r="3.00" class="line-med" />
+  <line x1="131.38" y1="175.98" x2="135.62" y2="180.22" class="line-med" />
+  <line x1="131.38" y1="180.22" x2="135.62" y2="175.98" class="line-med" />
+  <circle cx="128.80" cy="174.50" r="1.45" class="line-thin" />
+  <text x="128.80" y="175.25" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="174.60" class="txt-en" font-size="2.3" text-anchor="middle">HL118</text>
+  <text x="129.30" y="177.30" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="178.10" x2="147.0" y2="178.10" class="line-med" />
+  <circle cx="147.0" cy="178.10" r="0.55" fill="#000000" />
+  <text x="150.5" y="177.30" class="txt-en" font-size="2.4" text-anchor="start">BLOCK DELETE 3</text>
+  <text x="150.5" y="180.40" class="txt-jp" font-size="2.3" text-anchor="start">ブロックデリート 3</text>
+
+  
+  <text x="31.5" y="190.80" class="txt-en" font-size="2.5" text-anchor="middle">GQ6</text>
+  <rect x="45.5" y="187.10" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="190.95" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y102.2</text>
+  <line x1="62.5" y1="189.90" x2="76.0" y2="189.90" class="line-med" />
+  <text x="74.3" y="188.80" class="txt-en" font-size="2.3" text-anchor="end">7</text>
+  <polyline points="74.6,188.40 76.0,189.90 74.6,191.40" class="line-med" />
+  <polyline points="76.0,188.40 77.4,189.90 76.0,191.40" class="line-med" />
+  <text x="86.0" y="189.00" class="txt-en" font-size="2.3" text-anchor="middle">9733</text>
+  <line x1="77.4" y1="189.90" x2="130.50" y2="189.90" class="line-med" />
+  <circle cx="133.50" cy="189.90" r="3.00" class="line-med" />
+  <line x1="131.38" y1="187.78" x2="135.62" y2="192.02" class="line-med" />
+  <line x1="131.38" y1="192.02" x2="135.62" y2="187.78" class="line-med" />
+  <circle cx="128.80" cy="186.30" r="1.45" class="line-thin" />
+  <text x="128.80" y="187.05" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="186.40" class="txt-en" font-size="2.3" text-anchor="middle">HL119</text>
+  <text x="129.30" y="189.10" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="189.90" x2="147.0" y2="189.90" class="line-med" />
+  <circle cx="147.0" cy="189.90" r="0.55" fill="#000000" />
+  <text x="150.5" y="189.10" class="txt-en" font-size="2.4" text-anchor="start">ALARM RESET</text>
+  <text x="150.5" y="192.20" class="txt-jp" font-size="2.3" text-anchor="start">アラームリセット</text>
+
+  
+  <text x="31.5" y="202.60" class="txt-en" font-size="2.5" text-anchor="middle">GQ7</text>
+  <rect x="45.5" y="198.90" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="202.75" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y103.1</text>
+  <line x1="62.5" y1="201.70" x2="76.0" y2="201.70" class="line-med" />
+  <text x="74.3" y="200.60" class="txt-en" font-size="2.3" text-anchor="end">42</text>
+  <polyline points="74.6,200.20 76.0,201.70 74.6,203.20" class="line-med" />
+  <polyline points="76.0,200.20 77.4,201.70 76.0,203.20" class="line-med" />
+  <text x="86.0" y="200.80" class="txt-en" font-size="2.3" text-anchor="middle">9752</text>
+  <line x1="77.4" y1="201.70" x2="130.50" y2="201.70" class="line-med" />
+  <circle cx="133.50" cy="201.70" r="3.00" class="line-med" />
+  <line x1="131.38" y1="199.58" x2="135.62" y2="203.82" class="line-med" />
+  <line x1="131.38" y1="203.82" x2="135.62" y2="199.58" class="line-med" />
+  <circle cx="128.80" cy="198.10" r="1.45" class="line-thin" />
+  <text x="128.80" y="198.85" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="198.20" class="txt-en" font-size="2.3" text-anchor="middle">HL126</text>
+  <text x="129.30" y="200.90" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="201.70" x2="147.0" y2="201.70" class="line-med" />
+  <circle cx="147.0" cy="201.70" r="0.55" fill="#000000" />
+  <text x="150.5" y="200.90" class="txt-en" font-size="2.4" text-anchor="start">SAFETY</text>
+  <text x="150.5" y="204.00" class="txt-jp" font-size="2.3" text-anchor="start">バックアップ</text>
+
+  
+  <text x="31.5" y="214.40" class="txt-en" font-size="2.5" text-anchor="middle">GQ8</text>
+  <rect x="45.5" y="210.70" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="214.55" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y103.2</text>
+  <line x1="62.5" y1="213.50" x2="76.0" y2="213.50" class="line-med" />
+  <text x="74.3" y="212.40" class="txt-en" font-size="2.3" text-anchor="end">10</text>
+  <polyline points="74.6,212.00 76.0,213.50 74.6,215.00" class="line-med" />
+  <polyline points="76.0,212.00 77.4,213.50 76.0,215.00" class="line-med" />
+  <text x="86.0" y="212.60" class="txt-en" font-size="2.3" text-anchor="middle">9753</text>
+  <line x1="77.4" y1="213.50" x2="130.50" y2="213.50" class="line-med" />
+  <circle cx="133.50" cy="213.50" r="3.00" class="line-med" />
+  <line x1="131.38" y1="211.38" x2="135.62" y2="215.62" class="line-med" />
+  <line x1="131.38" y1="215.62" x2="135.62" y2="211.38" class="line-med" />
+  <circle cx="128.80" cy="209.90" r="1.45" class="line-thin" />
+  <text x="128.80" y="210.65" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="210.00" class="txt-en" font-size="2.3" text-anchor="middle">HL127</text>
+  <text x="129.30" y="212.70" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="213.50" x2="147.0" y2="213.50" class="line-med" />
+  <circle cx="147.0" cy="213.50" r="0.55" fill="#000000" />
+  <text x="150.5" y="212.70" class="txt-en" font-size="2.4" text-anchor="start">E-STOP RESET</text>
+  <text x="150.5" y="215.80" class="txt-jp" font-size="2.3" text-anchor="start">運転準備</text>
+
+  
+  <text x="31.5" y="226.20" class="txt-en" font-size="2.5" text-anchor="middle">GQ9</text>
+  <rect x="45.5" y="222.50" width="17.0" height="5.6" class="line-med" />
+  <text x="54.0" y="226.35" class="txt-en" font-size="2.9" text-anchor="middle" letter-spacing="0.2">Y103.3</text>
+  <line x1="62.5" y1="225.30" x2="76.0" y2="225.30" class="line-med" />
+  <text x="74.3" y="224.20" class="txt-en" font-size="2.3" text-anchor="end">27</text>
+  <polyline points="74.6,223.80 76.0,225.30 74.6,226.80" class="line-med" />
+  <polyline points="76.0,223.80 77.4,225.30 76.0,226.80" class="line-med" />
+  <text x="86.0" y="224.40" class="txt-en" font-size="2.3" text-anchor="middle">9754</text>
+  <line x1="77.4" y1="225.30" x2="130.50" y2="225.30" class="line-med" />
+  <circle cx="133.50" cy="225.30" r="3.00" class="line-med" />
+  <line x1="131.38" y1="223.18" x2="135.62" y2="227.42" class="line-med" />
+  <line x1="131.38" y1="227.42" x2="135.62" y2="223.18" class="line-med" />
+  <circle cx="128.80" cy="221.70" r="1.45" class="line-thin" />
+  <text x="128.80" y="222.45" class="txt-en" font-size="2.0" text-anchor="middle">P</text>
+  <text x="134.00" y="221.80" class="txt-en" font-size="2.3" text-anchor="middle">HL128</text>
+  <text x="129.30" y="224.50" class="txt-en" font-size="1.8" text-anchor="middle">W</text>
+  <line x1="136.50" y1="225.30" x2="147.0" y2="225.30" class="line-med" />
+  <circle cx="147.0" cy="225.30" r="0.55" fill="#000000" />
+  <text x="150.5" y="224.50" class="txt-en" font-size="2.4" text-anchor="start">CHIP CONVEYOR</text>
+  <text x="150.5" y="227.60" class="txt-jp" font-size="2.3" text-anchor="start">チップコンベア</text>
+
+  
+  <line x1="10" y1="262.0" x2="200" y2="262.0" class="line-med" />
+  <line x1="10" y1="265.2" x2="200" y2="265.2" class="line-thin" />
+  <line x1="10" y1="268.4" x2="200" y2="268.4" class="line-thin" />
+  <line x1="10" y1="271.6" x2="200" y2="271.6" class="line-med" />
+  <line x1="10" y1="279.3" x2="140" y2="279.3" class="line-med" />
+
+  <line x1="35" y1="271.6" x2="35" y2="279.3" class="line-med" />
+  <line x1="140" y1="271.6" x2="140" y2="287.0" class="line-med" />
+  <line x1="175" y1="271.6" x2="175" y2="287.0" class="line-dashed" />
+  <line x1="185" y1="271.6" x2="185" y2="287.0" class="line-med" />
+
+  
+  <text x="12" y="264.4" class="txt-en" font-size="2.2">MARK △:</text>
+  <text x="37" y="264.4" class="txt-en" font-size="2.2">REVISION:</text>
+  <text x="115" y="264.4" class="txt-en" font-size="2.2">DATE:</text>
+  <text x="142" y="264.4" class="txt-en" font-size="2.2">SIGN BY:</text>
+
+  <text x="12" y="267.6" class="txt-en" font-size="2.2">MARK △:</text>
+  <text x="37" y="267.6" class="txt-en" font-size="2.2">REVISION:</text>
+  <text x="115" y="267.6" class="txt-en" font-size="2.2">DATE:</text>
+  <text x="142" y="267.6" class="txt-en" font-size="2.2">SIGN BY:</text>
+
+  <text x="12" y="270.8" class="txt-en" font-size="2.2">MARK △:</text>
+  <text x="37" y="270.8" class="txt-en" font-size="2.2">REVISION:</text>
+  <text x="115" y="270.8" class="txt-en" font-size="2.2">DATE:</text>
+  <text x="142" y="270.8" class="txt-en" font-size="2.2">SIGN BY:</text>
+
+  
+  <text x="12" y="274.2" class="txt-en" font-size="2.1">RUNG NO.</text>
+  <text x="22.5" y="278.0" class="txt-en" font-size="3.1" text-anchor="middle">GP1~GQ9</text>
+
+  
+  <text x="37" y="274.2" class="txt-en" font-size="2.1">PART NAME</text>
+  <text x="53" y="274.6" class="txt-en" font-size="2.6" letter-spacing="0.2">OPERATOR'S PANEL OUTPUT(1)</text>
+  <text x="37" y="278.2" class="txt-jp" font-size="3.0" letter-spacing="0.3">主操作盤出力(1)</text>
+
+  
+  <g transform="translate(41.5, 283.15)">
+    <circle cx="0" cy="0" r="2.2" fill="#000000" />
+    <polygon points="0,-2.0 2.0,0 0,2.0 -2.0,0" fill="#FFFFFF" />
+    <circle cx="0" cy="0" r="1.25" fill="#000000" />
+  </g>
+  <text x="46" y="284.7" class="txt-en" font-size="3.8" letter-spacing="0.6">SHIN NIPPON KOKI CO.,LTD</text>
+
+  
+  <text x="142" y="274.2" class="txt-en" font-size="2.1">DRWAING NO.</text>
+  <text x="157.5" y="283.5" class="txt-en" font-size="5.2" text-anchor="middle" letter-spacing="0.2">E1002738</text>
+
+  
+  <text x="180" y="275.3" class="txt-en" font-size="2.8" text-anchor="middle">△</text>
+  <text x="180" y="283.5" class="txt-en" font-size="5.2" text-anchor="middle">01</text>
+
+  
+  <text x="192.5" y="274.5" class="txt-en" font-size="2.1" text-anchor="middle">PAGE</text>
+  <text x="192.5" y="283.5" class="txt-en" font-size="5.2" text-anchor="middle">34</text>
+</svg>
