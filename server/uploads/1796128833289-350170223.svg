@@ -1,0 +1,420 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 2100 2970">
+  <rect x="0" y="0" width="2100" height="2970" fill="#FFFFFF" />
+  <style>
+    .frame-thick { stroke: #000000; stroke-width: 3.5; fill: none; stroke-linecap: square; stroke-linejoin: miter; }
+    .frame-thin  { stroke: #000000; stroke-width: 2.0; fill: none; stroke-linecap: square; stroke-linejoin: miter; }
+    .wire        { stroke: #000000; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-thin   { stroke: #000000; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .pe-wire     { stroke: #000000; stroke-width: 2.2; fill: none; stroke-dasharray: 22,5,3,5; stroke-linecap: butt; }
+    .mech-link   { stroke: #000000; stroke-width: 1.6; fill: none; stroke-dasharray: 5,4; }
+    .comp-box    { stroke: #000000; stroke-width: 2.2; fill: #FFFFFF; }
+    .term-outer  { stroke: #000000; stroke-width: 2.2; fill: #FFFFFF; }
+    .term-inner  { fill: #000000; }
+    .junc-dot    { fill: #000000; }
+    .txt-main    { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; fill: #000000; }
+    .txt-jp      { font-family: "Noto Sans CJK JP", "Meiryo", "MS Gothic", sans-serif; fill: #000000; }
+  </style>
+
+  
+  <rect x="135" y="115" width="1845" height="2730" class="frame-thick" />
+  <line x1="235" y1="115" x2="235" y2="2565" class="frame-thin" />
+
+  
+  <g id="ruler-ticks">
+    <line x1="228" y1="160" x2="235" y2="160" class="frame-thin" />
+    <line x1="228" y1="185" x2="235" y2="185" class="frame-thin" />
+    <line x1="228" y1="210" x2="235" y2="210" class="frame-thin" />
+    <line x1="228" y1="235" x2="235" y2="235" class="frame-thin" />
+    <line x1="228" y1="260" x2="235" y2="260" class="frame-thin" />
+    <line x1="223" y1="285" x2="235" y2="285" class="frame-thin" />
+    <line x1="228" y1="310" x2="235" y2="310" class="frame-thin" />
+    <line x1="228" y1="335" x2="235" y2="335" class="frame-thin" />
+    <line x1="228" y1="360" x2="235" y2="360" class="frame-thin" />
+    <line x1="228" y1="385" x2="235" y2="385" class="frame-thin" />
+    <line x1="217" y1="410" x2="235" y2="410" class="frame-thin" />
+    <text x="207" y="417" font-size="21" text-anchor="end" class="txt-main">10</text>
+
+    <line x1="228" y1="435" x2="235" y2="435" class="frame-thin" />
+    <line x1="228" y1="460" x2="235" y2="460" class="frame-thin" />
+    <line x1="228" y1="485" x2="235" y2="485" class="frame-thin" />
+    <line x1="228" y1="510" x2="235" y2="510" class="frame-thin" />
+    <line x1="223" y1="535" x2="235" y2="535" class="frame-thin" />
+    <line x1="228" y1="560" x2="235" y2="560" class="frame-thin" />
+    <line x1="228" y1="585" x2="235" y2="585" class="frame-thin" />
+    <line x1="228" y1="610" x2="235" y2="610" class="frame-thin" />
+    <line x1="228" y1="635" x2="235" y2="635" class="frame-thin" />
+    <line x1="217" y1="660" x2="235" y2="660" class="frame-thin" />
+    <text x="207" y="667" font-size="21" text-anchor="end" class="txt-main">20</text>
+
+    <line x1="228" y1="685" x2="235" y2="685" class="frame-thin" />
+    <line x1="228" y1="710" x2="235" y2="710" class="frame-thin" />
+    <line x1="228" y1="735" x2="235" y2="735" class="frame-thin" />
+    <line x1="228" y1="760" x2="235" y2="760" class="frame-thin" />
+    <line x1="223" y1="785" x2="235" y2="785" class="frame-thin" />
+    <line x1="228" y1="810" x2="235" y2="810" class="frame-thin" />
+    <line x1="228" y1="835" x2="235" y2="835" class="frame-thin" />
+    <line x1="228" y1="860" x2="235" y2="860" class="frame-thin" />
+    <line x1="228" y1="885" x2="235" y2="885" class="frame-thin" />
+    <line x1="217" y1="910" x2="235" y2="910" class="frame-thin" />
+    <text x="207" y="917" font-size="21" text-anchor="end" class="txt-main">30</text>
+
+    <line x1="228" y1="935" x2="235" y2="935" class="frame-thin" />
+    <line x1="228" y1="960" x2="235" y2="960" class="frame-thin" />
+    <line x1="228" y1="985" x2="235" y2="985" class="frame-thin" />
+    <line x1="228" y1="1010" x2="235" y2="1010" class="frame-thin" />
+    <line x1="223" y1="1035" x2="235" y2="1035" class="frame-thin" />
+    <line x1="228" y1="1060" x2="235" y2="1060" class="frame-thin" />
+    <line x1="228" y1="1085" x2="235" y2="1085" class="frame-thin" />
+    <line x1="228" y1="1110" x2="235" y2="1110" class="frame-thin" />
+    <line x1="228" y1="1135" x2="235" y2="1135" class="frame-thin" />
+    <line x1="217" y1="1160" x2="235" y2="1160" class="frame-thin" />
+    <text x="207" y="1167" font-size="21" text-anchor="end" class="txt-main">40</text>
+
+    <line x1="228" y1="1185" x2="235" y2="1185" class="frame-thin" />
+    <line x1="228" y1="1210" x2="235" y2="1210" class="frame-thin" />
+    <line x1="228" y1="1235" x2="235" y2="1235" class="frame-thin" />
+    <line x1="228" y1="1260" x2="235" y2="1260" class="frame-thin" />
+    <line x1="223" y1="1285" x2="235" y2="1285" class="frame-thin" />
+    <line x1="228" y1="1310" x2="235" y2="1310" class="frame-thin" />
+    <line x1="228" y1="1335" x2="235" y2="1335" class="frame-thin" />
+    <line x1="228" y1="1360" x2="235" y2="1360" class="frame-thin" />
+    <line x1="228" y1="1385" x2="235" y2="1385" class="frame-thin" />
+    <line x1="217" y1="1410" x2="235" y2="1410" class="frame-thin" />
+    <text x="207" y="1417" font-size="21" text-anchor="end" class="txt-main">50</text>
+
+    <line x1="228" y1="1435" x2="235" y2="1435" class="frame-thin" />
+    <line x1="228" y1="1460" x2="235" y2="1460" class="frame-thin" />
+    <line x1="228" y1="1485" x2="235" y2="1485" class="frame-thin" />
+    <line x1="228" y1="1510" x2="235" y2="1510" class="frame-thin" />
+    <line x1="223" y1="1535" x2="235" y2="1535" class="frame-thin" />
+    <line x1="228" y1="1560" x2="235" y2="1560" class="frame-thin" />
+    <line x1="228" y1="1585" x2="235" y2="1585" class="frame-thin" />
+    <line x1="228" y1="1610" x2="235" y2="1610" class="frame-thin" />
+    <line x1="228" y1="1635" x2="235" y2="1635" class="frame-thin" />
+    <line x1="217" y1="1660" x2="235" y2="1660" class="frame-thin" />
+    <text x="207" y="1667" font-size="21" text-anchor="end" class="txt-main">60</text>
+
+    <line x1="228" y1="1685" x2="235" y2="1685" class="frame-thin" />
+    <line x1="228" y1="1710" x2="235" y2="1710" class="frame-thin" />
+    <line x1="228" y1="1735" x2="235" y2="1735" class="frame-thin" />
+    <line x1="228" y1="1760" x2="235" y2="1760" class="frame-thin" />
+    <line x1="223" y1="1785" x2="235" y2="1785" class="frame-thin" />
+    <line x1="228" y1="1810" x2="235" y2="1810" class="frame-thin" />
+    <line x1="228" y1="1835" x2="235" y2="1835" class="frame-thin" />
+    <line x1="228" y1="1860" x2="235" y2="1860" class="frame-thin" />
+    <line x1="228" y1="1885" x2="235" y2="1885" class="frame-thin" />
+    <line x1="217" y1="1910" x2="235" y2="1910" class="frame-thin" />
+    <text x="207" y="1917" font-size="21" text-anchor="end" class="txt-main">70</text>
+
+    <line x1="228" y1="1935" x2="235" y2="1935" class="frame-thin" />
+    <line x1="228" y1="1960" x2="235" y2="1960" class="frame-thin" />
+    <line x1="228" y1="1985" x2="235" y2="1985" class="frame-thin" />
+    <line x1="228" y1="2010" x2="235" y2="2010" class="frame-thin" />
+    <line x1="223" y1="2035" x2="235" y2="2035" class="frame-thin" />
+    <line x1="228" y1="2060" x2="235" y2="2060" class="frame-thin" />
+    <line x1="228" y1="2085" x2="235" y2="2085" class="frame-thin" />
+    <line x1="228" y1="2110" x2="235" y2="2110" class="frame-thin" />
+    <line x1="228" y1="2135" x2="235" y2="2135" class="frame-thin" />
+    <line x1="217" y1="2160" x2="235" y2="2160" class="frame-thin" />
+    <text x="207" y="2167" font-size="21" text-anchor="end" class="txt-main">80</text>
+  </g>
+
+  
+  <text x="268" y="417" font-size="22" text-anchor="start" class="txt-main">A21</text>
+  <text x="268" y="717" font-size="22" text-anchor="start" class="txt-main">A22</text>
+  <text x="268" y="1017" font-size="22" text-anchor="start" class="txt-main">A23</text>
+  <text x="268" y="1417" font-size="22" text-anchor="start" class="txt-main">A24</text>
+  <text x="268" y="1917" font-size="22" text-anchor="start" class="txt-main">A25</text>
+
+  
+  <text x="410" y="251" font-size="21" text-anchor="middle" class="txt-main">PE</text>
+  <text x="475" y="251" font-size="21" text-anchor="middle" class="txt-main">R3</text>
+  <text x="540" y="251" font-size="21" text-anchor="middle" class="txt-main">S3</text>
+  <text x="605" y="251" font-size="21" text-anchor="middle" class="txt-main">T3</text>
+
+  <line x1="410" y1="265" x2="410" y2="1160" class="pe-wire" />
+  <line x1="475" y1="265" x2="475" y2="1410" class="wire" />
+  <line x1="540" y1="265" x2="540" y2="1910" class="wire" />
+  <line x1="605" y1="265" x2="605" y2="1110" class="wire" />
+
+  
+  <circle cx="475" cy="410" r="4.2" class="junc-dot" /><line x1="475" y1="410" x2="710" y2="410" class="wire" />
+  <circle cx="540" cy="460" r="4.2" class="junc-dot" /><line x1="540" y1="460" x2="710" y2="460" class="wire" />
+  <circle cx="605" cy="510" r="4.2" class="junc-dot" /><line x1="605" y1="510" x2="710" y2="510" class="wire" />
+  <circle cx="410" cy="560" r="4.2" class="junc-dot" /><line x1="410" y1="560" x2="1245.5" y2="560" class="pe-wire" />
+
+  
+  <line x1="710" y1="410" x2="758" y2="398" class="wire" />
+  <text x="706" y="431" font-size="16" text-anchor="end" class="txt-main">01</text>
+  <text x="762" y="431" font-size="16" text-anchor="start" class="txt-main">54</text>
+  <line x1="710" y1="460" x2="758" y2="448" class="wire" />
+  <text x="706" y="481" font-size="16" text-anchor="end" class="txt-main">02</text>
+  <text x="762" y="481" font-size="16" text-anchor="start" class="txt-main">54</text>
+  <line x1="710" y1="510" x2="758" y2="498" class="wire" />
+  <text x="706" y="531" font-size="16" text-anchor="end" class="txt-main">03</text>
+  <text x="762" y="531" font-size="16" text-anchor="start" class="txt-main">54</text>
+  <text x="734" y="388" font-size="20" text-anchor="middle" class="txt-main">KM216</text>
+  <line x1="734" y1="404" x2="734" y2="504" class="mech-link" />
+
+  <line x1="758" y1="410" x2="926" y2="410" class="wire" />
+  <line x1="758" y1="460" x2="926" y2="460" class="wire" />
+  <line x1="758" y1="510" x2="926" y2="510" class="wire" />
+
+  
+  <polyline points="926,410 926,399 944,399 944,410" class="wire" />
+  <polyline points="926,460 926,449 944,449 944,460" class="wire" />
+  <polyline points="926,510 926,499 944,499 944,510" class="wire" />
+  <text x="925" y="388" font-size="20" text-anchor="end" class="txt-main">FR9</text>
+  <text x="961" y="388" font-size="20" text-anchor="start" class="txt-main">2.4-4.0A</text>
+  <line x1="935" y1="399" x2="935" y2="510" class="mech-link" />
+
+  <line x1="944" y1="410" x2="1245.5" y2="410" class="wire" />
+  <line x1="944" y1="460" x2="1245.5" y2="460" class="wire" />
+  <line x1="944" y1="510" x2="1245.5" y2="510" class="wire" />
+
+  
+  <circle cx="1090" cy="410" r="4.2" class="junc-dot" /><line x1="1090" y1="410" x2="1090" y2="612" class="wire-thin" />
+  <circle cx="1122" cy="460" r="4.2" class="junc-dot" /><line x1="1122" y1="460" x2="1122" y2="612" class="wire-thin" />
+  <circle cx="1154" cy="510" r="4.2" class="junc-dot" /><line x1="1154" y1="510" x2="1154" y2="612" class="wire-thin" />
+  <rect x="1075" y="612" width="94" height="30" class="comp-box" />
+  <text x="1122" y="634" font-size="19" text-anchor="middle" class="txt-main">VK1</text>
+
+  
+  <circle cx="1255" cy="410" r="9.5" class="term-outer" /><circle cx="1255" cy="410" r="3.6" class="term-inner" />
+  <text x="1277" y="401" font-size="20" text-anchor="start" class="txt-main">U9</text>
+  <circle cx="1255" cy="460" r="9.5" class="term-outer" /><circle cx="1255" cy="460" r="3.6" class="term-inner" />
+  <text x="1277" y="451" font-size="20" text-anchor="start" class="txt-main">V9</text>
+  <circle cx="1255" cy="510" r="9.5" class="term-outer" /><circle cx="1255" cy="510" r="3.6" class="term-inner" />
+  <text x="1277" y="501" font-size="20" text-anchor="start" class="txt-main">W9</text>
+  <circle cx="1255" cy="560" r="9.5" class="term-outer" /><circle cx="1255" cy="560" r="3.6" class="term-inner" />
+  <text x="1277" y="551" font-size="20" text-anchor="start" class="txt-main">PE</text>
+
+  
+  <polyline points="1264.5,410 1385,410 1428.2,433" class="wire" />
+  <line x1="1264.5" y1="460" x2="1421" y2="460" class="wire" />
+  <polyline points="1264.5,510 1385,510 1428.2,487" class="wire" />
+  <polyline points="1264.5,560 1475,560 1475,514" class="pe-wire" />
+  <circle cx="1475" cy="460" r="54" class="comp-box" />
+  <text x="1475" y="468" font-size="24" text-anchor="middle" class="txt-main">M9</text>
+  <text x="1560" y="434" font-size="20" text-anchor="start" class="txt-main">COOLANT PUMP</text>
+  <text x="1560" y="461" font-size="20" text-anchor="start" class="txt-jp">切削液ポンプ</text>
+  <text x="1560" y="487" font-size="20" text-anchor="start" class="txt-main">0.55KW</text>
+  <text x="1560" y="513" font-size="20" text-anchor="start" class="txt-main">(2.95A)</text>
+
+  
+  <circle cx="475" cy="710" r="4.2" class="junc-dot" /><line x1="475" y1="710" x2="1245.5" y2="710" class="wire" />
+  <circle cx="1255" cy="710" r="9.5" class="term-outer" /><circle cx="1255" cy="710" r="3.6" class="term-inner" />
+  <line x1="1264.5" y1="710" x2="1475" y2="710" class="wire" />
+  <polyline points="1457,699 1475,710 1457,721" class="wire" />
+  <text x="1491" y="717" font-size="20" text-anchor="start" class="txt-main">R3</text>
+
+  <circle cx="540" cy="760" r="4.2" class="junc-dot" /><line x1="540" y1="760" x2="1245.5" y2="760" class="wire" />
+  <circle cx="1255" cy="760" r="9.5" class="term-outer" /><circle cx="1255" cy="760" r="3.6" class="term-inner" />
+  <line x1="1264.5" y1="760" x2="1475" y2="760" class="wire" />
+  <polyline points="1457,749 1475,760 1457,771" class="wire" />
+  <text x="1491" y="767" font-size="20" text-anchor="start" class="txt-main">S3</text>
+
+  <circle cx="605" cy="810" r="4.2" class="junc-dot" /><line x1="605" y1="810" x2="1245.5" y2="810" class="wire" />
+  <circle cx="1255" cy="810" r="9.5" class="term-outer" /><circle cx="1255" cy="810" r="3.6" class="term-inner" />
+  <line x1="1264.5" y1="810" x2="1475" y2="810" class="wire" />
+  <polyline points="1457,799 1475,810 1457,821" class="wire" />
+  <text x="1491" y="817" font-size="20" text-anchor="start" class="txt-main">T3</text>
+
+  <circle cx="410" cy="860" r="4.2" class="junc-dot" /><line x1="410" y1="860" x2="1245.5" y2="860" class="pe-wire" />
+  <circle cx="1255" cy="860" r="9.5" class="term-outer" /><circle cx="1255" cy="860" r="3.6" class="term-inner" />
+  <line x1="1264.5" y1="860" x2="1475" y2="860" class="pe-wire" />
+  <polyline points="1457,849 1475,860 1457,871" class="wire" />
+  <text x="1491" y="867" font-size="20" text-anchor="start" class="txt-main">PE</text>
+
+  <polyline points="1532,696 1544,708 1544,862 1532,874" class="wire-thin" />
+  <text x="1560" y="716" font-size="20" text-anchor="start" class="txt-main">(A91)</text>
+  <text x="1560" y="743" font-size="20" text-anchor="start" class="txt-main">POWER SOURCE FOR OILMATIC</text>
+  <text x="1560" y="770" font-size="20" text-anchor="start" class="txt-jp">オイルマチック電源</text>
+  <text x="1560" y="797" font-size="20" text-anchor="start" class="txt-main">285W</text>
+
+  
+  <circle cx="475" cy="1010" r="4.2" class="junc-dot" /><line x1="475" y1="1010" x2="710" y2="1010" class="wire" />
+  <circle cx="540" cy="1060" r="4.2" class="junc-dot" /><line x1="540" y1="1060" x2="710" y2="1060" class="wire" />
+  <circle cx="605" cy="1110" r="4.2" class="junc-dot" /><line x1="605" y1="1110" x2="710" y2="1110" class="wire" />
+  <circle cx="410" cy="1160" r="4.2" class="junc-dot" /><line x1="410" y1="1160" x2="1245.5" y2="1160" class="pe-wire" />
+
+  
+  <line x1="710" y1="1010" x2="758" y2="998" class="wire" />
+  <text x="706" y="1031" font-size="16" text-anchor="end" class="txt-main">01</text>
+  <text x="762" y="1031" font-size="16" text-anchor="start" class="txt-main">54</text>
+  <line x1="710" y1="1060" x2="758" y2="1048" class="wire" />
+  <text x="706" y="1081" font-size="16" text-anchor="end" class="txt-main">02</text>
+  <text x="762" y="1081" font-size="16" text-anchor="start" class="txt-main">54</text>
+  <line x1="710" y1="1110" x2="758" y2="1098" class="wire" />
+  <text x="706" y="1131" font-size="16" text-anchor="end" class="txt-main">03</text>
+  <text x="762" y="1131" font-size="16" text-anchor="start" class="txt-main">54</text>
+  <text x="734" y="988" font-size="20" text-anchor="middle" class="txt-main">KM218</text>
+  <line x1="734" y1="1004" x2="734" y2="1104" class="mech-link" />
+
+  <line x1="758" y1="1010" x2="926" y2="1010" class="wire" />
+  <line x1="758" y1="1060" x2="926" y2="1060" class="wire" />
+  <line x1="758" y1="1110" x2="926" y2="1110" class="wire" />
+
+  
+  <polyline points="926,1010 926,999 944,999 944,1010" class="wire" />
+  <polyline points="926,1060 926,1049 944,1049 944,1060" class="wire" />
+  <polyline points="926,1110 926,1099 944,1099 944,1110" class="wire" />
+  <text x="925" y="988" font-size="20" text-anchor="end" class="txt-main">FR10</text>
+  <text x="961" y="988" font-size="20" text-anchor="start" class="txt-main">1.6-2.4A</text>
+  <line x1="935" y1="999" x2="935" y2="1110" class="mech-link" />
+
+  <line x1="944" y1="1010" x2="1245.5" y2="1010" class="wire" />
+  <line x1="944" y1="1060" x2="1245.5" y2="1060" class="wire" />
+  <line x1="944" y1="1110" x2="1245.5" y2="1110" class="wire" />
+
+  
+  <circle cx="1255" cy="1010" r="9.5" class="term-outer" /><circle cx="1255" cy="1010" r="3.6" class="term-inner" />
+  <text x="1277" y="1001" font-size="20" text-anchor="start" class="txt-main">U10</text>
+  <circle cx="1255" cy="1060" r="9.5" class="term-outer" /><circle cx="1255" cy="1060" r="3.6" class="term-inner" />
+  <text x="1277" y="1051" font-size="20" text-anchor="start" class="txt-main">V10</text>
+  <circle cx="1255" cy="1110" r="9.5" class="term-outer" /><circle cx="1255" cy="1110" r="3.6" class="term-inner" />
+  <text x="1277" y="1101" font-size="20" text-anchor="start" class="txt-main">W10</text>
+  <circle cx="1255" cy="1160" r="9.5" class="term-outer" /><circle cx="1255" cy="1160" r="3.6" class="term-inner" />
+  <text x="1277" y="1151" font-size="20" text-anchor="start" class="txt-main">PE</text>
+
+  
+  <polyline points="1264.5,1010 1385,1010 1428.2,1033" class="wire" />
+  <line x1="1264.5" y1="1060" x2="1421" y2="1060" class="wire" />
+  <polyline points="1264.5,1110 1385,1110 1428.2,1087" class="wire" />
+  <polyline points="1264.5,1160 1475,1160 1475,1114" class="pe-wire" />
+
+  <circle cx="1342" cy="1010" r="4.2" class="junc-dot" />
+  <circle cx="1342" cy="1060" r="4.2" class="junc-dot" />
+  <circle cx="1342" cy="1110" r="4.2" class="junc-dot" />
+  <line x1="1342" y1="1010" x2="1342" y2="1110" class="wire-thin" />
+  <rect x="1335" y="1023" width="14" height="24" class="comp-box" />
+  <rect x="1335" y="1073" width="14" height="24" class="comp-box" />
+
+  <circle cx="1368" cy="1010" r="4.2" class="junc-dot" />
+  <circle cx="1368" cy="1110" r="4.2" class="junc-dot" />
+  <line x1="1368" y1="1010" x2="1368" y2="1110" class="wire-thin" />
+  <rect x="1361" y="1023" width="14" height="24" class="comp-box" />
+
+  <circle cx="1475" cy="1060" r="54" class="comp-box" />
+  <text x="1475" y="1068" font-size="24" text-anchor="middle" class="txt-main">M10</text>
+  <text x="1560" y="1034" font-size="20" text-anchor="start" class="txt-main">SPINDLE LUB RETURN PUMP</text>
+  <text x="1560" y="1061" font-size="20" text-anchor="start" class="txt-jp">主軸潤滑回収ポンプ</text>
+  <text x="1560" y="1087" font-size="20" text-anchor="start" class="txt-main">400W</text>
+  <text x="1560" y="1113" font-size="20" text-anchor="start" class="txt-main">(2.2A)</text>
+
+  
+  <circle cx="475" cy="1410" r="4.2" class="junc-dot" />
+  <line x1="475" y1="1410" x2="605" y2="1410" class="wire" />
+  <line x1="599" y1="1404" x2="611" y2="1416" class="wire" />
+  <line x1="599" y1="1416" x2="611" y2="1404" class="wire" />
+  <line x1="685" y1="1410" x2="599" y2="1432" class="wire" />
+  <line x1="642" y1="1380" x2="642" y2="1412" class="mech-link" />
+  <line x1="622" y1="1380" x2="642" y2="1380" class="mech-link" />
+  <line x1="622" y1="1380" x2="622" y2="1398" class="mech-link" />
+  <polyline points="642,1412 642,1434 651,1439 642,1445 642,1464" class="wire-thin" />
+  <line x1="630" y1="1464" x2="654" y2="1464" class="wire" />
+  <path d="M 685,1410 A 15,15 0 0,1 715,1410" class="wire" />
+  <line x1="715" y1="1410" x2="740" y2="1410" class="wire" />
+  <polyline points="740,1410 740,1394 766,1394 766,1410" class="wire" />
+  <text x="715" y="1380" font-size="20" text-anchor="middle" class="txt-main">QF170  3A</text>
+  <text x="845" y="1400" font-size="20" text-anchor="middle" class="txt-main">R3A</text>
+
+  <line x1="766" y1="1410" x2="1165" y2="1410" class="wire" />
+  <circle cx="970" cy="1410" r="4.2" class="junc-dot" />
+  <circle cx="540" cy="1910" r="4.2" class="junc-dot" />
+  <line x1="540" y1="1910" x2="1165" y2="1910" class="wire" />
+  <circle cx="970" cy="1910" r="4.2" class="junc-dot" />
+
+  
+  <line x1="970" y1="1410" x2="970" y2="1515.5" class="wire" />
+  <circle cx="970" cy="1525" r="9.5" class="term-outer" /><circle cx="970" cy="1525" r="3.6" class="term-inner" />
+  <line x1="970" y1="1534.5" x2="970" y2="1632" class="wire" />
+  <rect x="943" y="1632" width="54" height="66" class="comp-box" />
+  <text x="970" y="1660" font-size="20" text-anchor="middle" class="txt-main">EV</text>
+  <text x="970" y="1683" font-size="20" text-anchor="middle" class="txt-main">1</text>
+  <line x1="970" y1="1698" x2="970" y2="1795.5" class="wire" />
+  <circle cx="970" cy="1565" r="4.2" class="junc-dot" />
+  <circle cx="970" cy="1765" r="4.2" class="junc-dot" />
+  <polyline points="970,1565 1036,1565 1036,1637" class="wire-thin" />
+  <rect x="1024" y="1637" width="24" height="56" class="comp-box" />
+  <polyline points="1036,1693 1036,1765 970,1765" class="wire-thin" />
+  <text x="1056" y="1672" font-size="19" text-anchor="start" class="txt-main">V20</text>
+  <circle cx="970" cy="1805" r="9.5" class="term-outer" /><circle cx="970" cy="1805" r="3.6" class="term-inner" />
+  <line x1="970" y1="1814.5" x2="970" y2="1910" class="wire" />
+
+  
+  <line x1="1165" y1="1410" x2="1165" y2="1515.5" class="wire" />
+  <circle cx="1165" cy="1525" r="9.5" class="term-outer" /><circle cx="1165" cy="1525" r="3.6" class="term-inner" />
+  <line x1="1165" y1="1534.5" x2="1165" y2="1632" class="wire" />
+  <rect x="1138" y="1632" width="54" height="66" class="comp-box" />
+  <text x="1165" y="1660" font-size="20" text-anchor="middle" class="txt-main">EV</text>
+  <text x="1165" y="1683" font-size="20" text-anchor="middle" class="txt-main">2</text>
+  <line x1="1165" y1="1698" x2="1165" y2="1795.5" class="wire" />
+  <circle cx="1165" cy="1565" r="4.2" class="junc-dot" />
+  <circle cx="1165" cy="1765" r="4.2" class="junc-dot" />
+  <polyline points="1165,1565 1231,1565 1231,1637" class="wire-thin" />
+  <rect x="1219" y="1637" width="24" height="56" class="comp-box" />
+  <polyline points="1231,1693 1231,1765 1165,1765" class="wire-thin" />
+  <text x="1251" y="1672" font-size="19" text-anchor="start" class="txt-main">V21</text>
+  <circle cx="1165" cy="1805" r="9.5" class="term-outer" /><circle cx="1165" cy="1805" r="3.6" class="term-inner" />
+  <line x1="1165" y1="1814.5" x2="1165" y2="1910" class="wire" />
+
+  <text x="1325" y="1642" font-size="20" text-anchor="start" class="txt-main">CONTROL PANEL</text>
+  <text x="1325" y="1669" font-size="20" text-anchor="start" class="txt-main">COOLING FANS</text>
+  <text x="1325" y="1696" font-size="20" text-anchor="start" class="txt-jp">制御盤冷却ファン</text>
+
+  
+  <line x1="135" y1="2565" x2="1980" y2="2565" class="frame-thick" />
+  <line x1="135" y1="2605" x2="1980" y2="2605" class="frame-thin" />
+  <line x1="135" y1="2645" x2="1980" y2="2645" class="frame-thin" />
+  <line x1="135" y1="2685" x2="1980" y2="2685" class="frame-thick" />
+  <line x1="135" y1="2765" x2="1340" y2="2765" class="frame-thick" />
+
+  <line x1="405" y1="2685" x2="405" y2="2765" class="frame-thin" />
+  <line x1="1340" y1="2685" x2="1340" y2="2845" class="frame-thick" />
+  <line x1="1685" y1="2685" x2="1685" y2="2845" class="frame-thin" />
+  <line x1="1740" y1="2685" x2="1740" y2="2845" class="mech-link" />
+  <line x1="1835" y1="2685" x2="1835" y2="2845" class="frame-thin" />
+
+  
+  <text x="153" y="2593" font-size="19" text-anchor="start" class="txt-main">MARK</text>
+  <polyline points="250,2577 241,2593 259,2593 250,2577" class="frame-thin" />
+  <text x="360" y="2593" font-size="19" text-anchor="start" class="txt-main">REVISION</text>
+  <text x="1135" y="2593" font-size="19" text-anchor="start" class="txt-main">DATE:</text>
+  <text x="1390" y="2593" font-size="19" text-anchor="start" class="txt-main">SIGN BY:</text>
+
+  <text x="153" y="2633" font-size="19" text-anchor="start" class="txt-main">MARK</text>
+  <polyline points="250,2617 241,2633 259,2633 250,2617" class="frame-thin" />
+  <text x="360" y="2633" font-size="19" text-anchor="start" class="txt-main">REVISION</text>
+  <text x="1135" y="2633" font-size="19" text-anchor="start" class="txt-main">DATE:</text>
+  <text x="1390" y="2633" font-size="19" text-anchor="start" class="txt-main">SIGN BY:</text>
+
+  <text x="153" y="2673" font-size="19" text-anchor="start" class="txt-main">MARK</text>
+  <polyline points="250,2657 241,2673 259,2673 250,2657" class="frame-thin" />
+  <text x="360" y="2673" font-size="19" text-anchor="start" class="txt-main">REVISION</text>
+  <text x="1135" y="2673" font-size="19" text-anchor="start" class="txt-main">DATE:</text>
+  <text x="1390" y="2673" font-size="19" text-anchor="start" class="txt-main">SIGN BY:</text>
+
+  
+  <text x="153" y="2710" font-size="19" text-anchor="start" class="txt-main">RUNG NO.</text>
+  <text x="190" y="2748" font-size="26" text-anchor="start" class="txt-main">A21~A25</text>
+
+  <text x="427" y="2711" font-size="19" text-anchor="start" class="txt-main">PART NAME</text>
+  <text x="620" y="2712" font-size="24" text-anchor="start" class="txt-main">POWER CIRCUIT(2)</text>
+  <text x="427" y="2749" font-size="24" text-anchor="start" class="txt-jp">動力回路（２）</text>
+
+  
+  <circle cx="457" cy="2805" r="23" class="frame-thick" />
+  <polygon points="457,2786 474,2809 463,2809 463,2822 451,2822 451,2809 440,2809" fill="#000000" />
+  <text x="500" y="2817" font-size="32" text-anchor="start" letter-spacing="2.5" class="txt-main">SHIN NIPPON KOKI CO.,LTD</text>
+
+  
+  <text x="1356" y="2710" font-size="19" text-anchor="start" class="txt-main">DRWAING NO.</text>
+  <text x="1366" y="2810" font-size="46" text-anchor="start" letter-spacing="2.0" class="txt-main">E1002738</text>
+
+  <polyline points="1788,2697 1777,2715 1799,2715 1788,2697" class="frame-thin" />
+  <text x="1788" y="2810" font-size="44" text-anchor="middle" class="txt-main">01</text>
+
+  <text x="1907" y="2710" font-size="19" text-anchor="middle" class="txt-main">PAGE</text>
+  <text x="1920" y="2810" font-size="44" text-anchor="middle" class="txt-main">3</text>
+</svg>
