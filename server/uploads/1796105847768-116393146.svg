@@ -1,0 +1,541 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 2100 2970">
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .border-heavy { fill: none; stroke: #000000; stroke-width: 4.5; stroke-linecap: square; stroke-linejoin: miter; }
+      .line-main { fill: none; stroke: #000000; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+      .line-thin { fill: none; stroke: #000000; stroke-width: 2.0; stroke-linecap: round; stroke-linejoin: round; }
+      .line-dashed { fill: none; stroke: #000000; stroke-width: 2.2; stroke-dasharray: 12, 8; stroke-linecap: butt; }
+      .line-shield { fill: none; stroke: #000000; stroke-width: 1.8; stroke-dasharray: 4, 4; }
+      .box-rect { fill: #FFFFFF; stroke: #000000; stroke-width: 2.8; }
+      .box-thin { fill: #FFFFFF; stroke: #000000; stroke-width: 2.2; }
+      .dot-solid { fill: #000000; stroke: none; }
+      .dot-open { fill: #FFFFFF; stroke: #000000; stroke-width: 2.5; }
+      .txt-en { font-family: "Liberation Sans", "DejaVu Sans", "Noto Sans", Arial, sans-serif; fill: #000000; }
+      .txt-jp { font-family: "Noto Sans CJK JP", "Droid Sans Fallback", sans-serif; fill: #000000; }
+      .txt-mono { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; fill: #000000; }
+    </style>
+
+    <g id="term-screw">
+      <circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#000000" stroke-width="2.4" />
+      <line x1="-6.7" y1="6.7" x2="6.7" y2="-6.7" stroke="#000000" stroke-width="2.2" />
+    </g>
+
+    <g id="conn-chevron">
+      <polyline points="7,-10 -3,0 7,10" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="15,-10 5,0 15,10" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <g id="matrix-contact">
+      <rect x="-8" y="-8" width="16" height="16" fill="#FFFFFF" stroke="#000000" stroke-width="2.0" />
+      <line x1="0" y1="-11" x2="0" y2="11" stroke="#000000" stroke-width="2.0" />
+      <line x1="-11" y1="0" x2="11" y2="0" stroke="#000000" stroke-width="2.0" />
+    </g>
+
+    <g id="mp-badge">
+      <rect x="0" y="0" width="46" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+      <text x="23" y="15.5" text-anchor="middle" font-size="14" font-weight="bold" class="txt-en">MP</text>
+    </g>
+
+    <g id="p-badge">
+      <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="2.0" />
+      <text x="0" y="5" text-anchor="middle" font-size="14" font-weight="bold" class="txt-en">P</text>
+    </g>
+  </defs>
+
+  
+  <rect x="0" y="0" width="2100" height="2970" class="bg" />
+  <rect x="120" y="100" width="1860" height="2770" class="border-heavy" />
+
+  
+  <g id="left-ruler">
+    <line x1="120" y1="116" x2="111" y2="116" class="line-thin" />
+    <line x1="120" y1="140" x2="106" y2="140" class="line-thin" />
+    <line x1="120" y1="164" x2="111" y2="164" class="line-thin" />
+    <line x1="120" y1="212" x2="111" y2="212" class="line-thin" />
+    <line x1="120" y1="260" x2="100" y2="260" class="line-thin" />
+    <text x="92" y="266" text-anchor="end" font-size="18" class="txt-en">10</text>
+    <line x1="120" y1="308" x2="111" y2="308" class="line-thin" />
+    <line x1="120" y1="356" x2="111" y2="356" class="line-thin" />
+    <line x1="120" y1="380" x2="106" y2="380" class="line-thin" />
+    <line x1="120" y1="404" x2="111" y2="404" class="line-thin" />
+    <line x1="120" y1="452" x2="111" y2="452" class="line-thin" />
+    <line x1="120" y1="500" x2="100" y2="500" class="line-thin" />
+    <text x="92" y="506" text-anchor="end" font-size="18" class="txt-en">20</text>
+    <line x1="120" y1="548" x2="111" y2="548" class="line-thin" />
+    <line x1="120" y1="596" x2="111" y2="596" class="line-thin" />
+    <line x1="120" y1="620" x2="106" y2="620" class="line-thin" />
+    <line x1="120" y1="644" x2="111" y2="644" class="line-thin" />
+    <line x1="120" y1="692" x2="111" y2="692" class="line-thin" />
+    <line x1="120" y1="740" x2="100" y2="740" class="line-thin" />
+    <text x="92" y="746" text-anchor="end" font-size="18" class="txt-en">30</text>
+    <line x1="120" y1="788" x2="111" y2="788" class="line-thin" />
+    <line x1="120" y1="836" x2="111" y2="836" class="line-thin" />
+    <line x1="120" y1="860" x2="106" y2="860" class="line-thin" />
+    <line x1="120" y1="884" x2="111" y2="884" class="line-thin" />
+    <line x1="120" y1="932" x2="111" y2="932" class="line-thin" />
+    <line x1="120" y1="980" x2="100" y2="980" class="line-thin" />
+    <text x="92" y="986" text-anchor="end" font-size="18" class="txt-en">40</text>
+    <line x1="120" y1="1028" x2="111" y2="1028" class="line-thin" />
+    <line x1="120" y1="1076" x2="111" y2="1076" class="line-thin" />
+    <line x1="120" y1="1100" x2="106" y2="1100" class="line-thin" />
+    <line x1="120" y1="1124" x2="111" y2="1124" class="line-thin" />
+    <line x1="120" y1="1172" x2="111" y2="1172" class="line-thin" />
+    <line x1="120" y1="1220" x2="100" y2="1220" class="line-thin" />
+    <text x="92" y="1226" text-anchor="end" font-size="18" class="txt-en">50</text>
+    <line x1="120" y1="1268" x2="111" y2="1268" class="line-thin" />
+    <line x1="120" y1="1316" x2="111" y2="1316" class="line-thin" />
+    <line x1="120" y1="1340" x2="106" y2="1340" class="line-thin" />
+    <line x1="120" y1="1364" x2="111" y2="1364" class="line-thin" />
+    <line x1="120" y1="1412" x2="111" y2="1412" class="line-thin" />
+    <line x1="120" y1="1460" x2="100" y2="1460" class="line-thin" />
+    <text x="92" y="1466" text-anchor="end" font-size="18" class="txt-en">60</text>
+    <line x1="120" y1="1508" x2="111" y2="1508" class="line-thin" />
+    <line x1="120" y1="1556" x2="111" y2="1556" class="line-thin" />
+    <line x1="120" y1="1580" x2="106" y2="1580" class="line-thin" />
+    <line x1="120" y1="1604" x2="111" y2="1604" class="line-thin" />
+    <line x1="120" y1="1652" x2="111" y2="1652" class="line-thin" />
+    <line x1="120" y1="1700" x2="100" y2="1700" class="line-thin" />
+    <text x="92" y="1706" text-anchor="end" font-size="18" class="txt-en">70</text>
+    <line x1="120" y1="1748" x2="111" y2="1748" class="line-thin" />
+    <line x1="120" y1="1796" x2="111" y2="1796" class="line-thin" />
+    <line x1="120" y1="1820" x2="106" y2="1820" class="line-thin" />
+    <line x1="120" y1="1844" x2="111" y2="1844" class="line-thin" />
+    <line x1="120" y1="1892" x2="111" y2="1892" class="line-thin" />
+    <line x1="120" y1="1940" x2="100" y2="1940" class="line-thin" />
+    <text x="92" y="1946" text-anchor="end" font-size="18" class="txt-en">80</text>
+    <line x1="120" y1="1988" x2="111" y2="1988" class="line-thin" />
+    <line x1="120" y1="2036" x2="111" y2="2036" class="line-thin" />
+    <line x1="120" y1="2060" x2="106" y2="2060" class="line-thin" />
+    <line x1="120" y1="2084" x2="111" y2="2084" class="line-thin" />
+    <line x1="120" y1="2132" x2="111" y2="2132" class="line-thin" />
+    <line x1="120" y1="2180" x2="100" y2="2180" class="line-thin" />
+    <text x="92" y="2186" text-anchor="end" font-size="18" class="txt-en">90</text>
+    <line x1="120" y1="2228" x2="111" y2="2228" class="line-thin" />
+    <line x1="120" y1="2276" x2="111" y2="2276" class="line-thin" />
+    <line x1="120" y1="2300" x2="106" y2="2300" class="line-thin" />
+    <line x1="120" y1="2324" x2="111" y2="2324" class="line-thin" />
+    <line x1="120" y1="2372" x2="111" y2="2372" class="line-thin" />
+    <line x1="120" y1="2420" x2="100" y2="2420" class="line-thin" />
+    <text x="92" y="2426" text-anchor="end" font-size="18" class="txt-en">100</text>
+  </g>
+
+  
+  <g id="rung-labels">
+    <text x="155" y="290" font-size="18" class="txt-en">GK1</text>
+    <text x="155" y="386" font-size="18" class="txt-en">GK2</text>
+    <text x="155" y="482" font-size="18" class="txt-en">GK3</text>
+    <text x="155" y="578" font-size="18" class="txt-en">GK4</text>
+    <text x="155" y="674" font-size="18" class="txt-en">GK5</text>
+    <text x="155" y="770" font-size="18" class="txt-en">GK6</text>
+    <text x="155" y="866" font-size="18" class="txt-en">GK7</text>
+    <text x="155" y="962" font-size="18" class="txt-en">GK8</text>
+    <text x="155" y="1058" font-size="18" class="txt-en">GK9</text>
+    <text x="155" y="1154" font-size="18" class="txt-en">GK10</text>
+    <text x="155" y="1250" font-size="18" class="txt-en">GK11</text>
+    <text x="155" y="1346" font-size="18" class="txt-en">GK12</text>
+    <text x="155" y="1730" font-size="18" class="txt-en">GK13</text>
+  </g>
+
+  
+  <g id="common-bus">
+    <text x="275" y="162" text-anchor="middle" font-size="19" class="txt-en">[GJ0]</text>
+    <text x="275" y="186" text-anchor="middle" font-size="19" class="txt-en">N962</text>
+    <line x1="275" y1="195" x2="275" y2="1380" class="line-main" />
+    <use href="#term-screw" x="275" y="380" />
+    <line x1="284.5" y1="380" x2="365" y2="380" class="line-main" />
+    <circle cx="310" cy="380" r="4.2" class="dot-solid" />
+    <line x1="310" y1="380" x2="310" y2="860" class="line-main" />
+    <circle cx="310" cy="764" r="4.2" class="dot-solid" />
+  </g>
+
+  
+  <g id="manual-pulse-box">
+    <use href="#mp-badge" x="325" y="252" />
+    <text x="382" y="264" font-size="18" class="txt-en">MANUAL PULSE BOX</text>
+    <text x="382" y="286" font-size="18" class="txt-jp">手動パルスボックス</text>
+
+    <rect x="342" y="302" width="168" height="394" class="line-dashed" />
+    <text x="395" y="328" text-anchor="middle" font-size="18" class="txt-en">SAR108</text>
+    <line x1="365" y1="344" x2="435" y2="344" class="line-main" />
+    <line x1="418" y1="335" x2="418" y2="353" class="line-main" />
+    <line x1="418" y1="344" x2="418" y2="682" class="line-main" />
+
+    <line x1="365" y1="380" x2="365" y2="668" class="line-main" />
+    <circle cx="365" cy="380" r="4.2" class="dot-solid" />
+    <circle cx="365" cy="476" r="4.2" class="dot-solid" />
+    <circle cx="365" cy="572" r="4.2" class="dot-solid" />
+
+    <text x="380" y="402" font-size="18" class="txt-en">D</text>
+    <text x="480" y="402" font-size="18" class="txt-en">A</text>
+    <text x="480" y="498" font-size="18" class="txt-en">F</text>
+    <text x="480" y="594" font-size="18" class="txt-en">B</text>
+    <text x="480" y="690" font-size="18" class="txt-en">G</text>
+
+    <line x1="365" y1="380" x2="1055" y2="380" class="line-main" />
+    <line x1="365" y1="476" x2="1055" y2="476" class="line-main" />
+    <line x1="365" y1="572" x2="1055" y2="572" class="line-main" />
+    <line x1="365" y1="668" x2="1055" y2="668" class="line-main" />
+
+    <text x="580" y="346" text-anchor="middle" font-size="18" class="txt-en">X</text>
+    <text x="665" y="346" text-anchor="middle" font-size="18" class="txt-en">Y</text>
+    <text x="750" y="346" text-anchor="middle" font-size="18" class="txt-en">Z</text>
+    <text x="835" y="346" text-anchor="middle" font-size="18" class="txt-en">A</text>
+    <text x="920" y="346" text-anchor="middle" font-size="18" class="txt-en">B</text>
+    <text x="1005" y="346" text-anchor="middle" font-size="18" class="txt-en">L</text>
+
+    <line x1="580" y1="360" x2="580" y2="688" class="line-thin" />
+    <line x1="665" y1="360" x2="665" y2="688" class="line-thin" />
+    <line x1="750" y1="360" x2="750" y2="688" class="line-thin" />
+    <line x1="835" y1="360" x2="835" y2="688" class="line-thin" />
+    <line x1="920" y1="360" x2="920" y2="688" class="line-thin" />
+    <line x1="1005" y1="360" x2="1005" y2="688" class="line-thin" />
+
+    <use href="#matrix-contact" x="580" y="380" />
+    <use href="#matrix-contact" x="750" y="380" />
+    <use href="#matrix-contact" x="920" y="380" />
+
+    <use href="#matrix-contact" x="665" y="476" />
+    <use href="#matrix-contact" x="750" y="476" />
+    <use href="#matrix-contact" x="1005" y="476" />
+
+    <use href="#matrix-contact" x="835" y="572" />
+    <use href="#matrix-contact" x="920" y="572" />
+    <use href="#matrix-contact" x="1005" y="572" />
+
+    <use href="#matrix-contact" x="622.5" y="668" />
+    <use href="#matrix-contact" x="707.5" y="668" />
+    <use href="#matrix-contact" x="792.5" y="668" />
+    <use href="#matrix-contact" x="877.5" y="668" />
+    <use href="#matrix-contact" x="962.5" y="668" />
+  </g>
+
+  
+  <g id="sb118-switch">
+    <use href="#mp-badge" x="325" y="708" />
+    <text x="380" y="736" font-size="18" class="txt-en">SB118</text>
+    <line x1="310" y1="764" x2="375" y2="764" class="line-main" />
+    <line x1="375" y1="764" x2="435" y2="751" class="line-main" />
+    <line x1="405" y1="757.5" x2="405" y2="744" class="line-thin" />
+    <line x1="395" y1="744" x2="415" y2="744" class="line-thin" />
+    <line x1="435" y1="764" x2="1055" y2="764" class="line-main" />
+  </g>
+
+  
+  <g id="sar109-switch">
+    <use href="#mp-badge" x="325" y="776" />
+    <rect x="342" y="802" width="168" height="270" class="line-dashed" />
+    <text x="395" y="828" text-anchor="middle" font-size="18" class="txt-en">SAR109</text>
+    <line x1="365" y1="842" x2="435" y2="842" class="line-main" />
+    <line x1="418" y1="833" x2="418" y2="851" class="line-main" />
+    <line x1="418" y1="842" x2="418" y2="1062" class="line-main" />
+
+    <line x1="310" y1="860" x2="365" y2="860" class="line-main" />
+    <line x1="365" y1="860" x2="365" y2="1052" class="line-main" />
+    <circle cx="365" cy="860" r="4.2" class="dot-solid" />
+    <circle cx="365" cy="956" r="4.2" class="dot-solid" />
+
+    <text x="380" y="882" font-size="18" class="txt-en">D</text>
+    <text x="480" y="882" font-size="18" class="txt-en">A</text>
+    <text x="480" y="978" font-size="18" class="txt-en">F</text>
+    <text x="480" y="1074" font-size="18" class="txt-en">G</text>
+
+    <line x1="365" y1="860" x2="1055" y2="860" class="line-main" />
+    <line x1="365" y1="956" x2="1055" y2="956" class="line-main" />
+    <line x1="365" y1="1052" x2="1055" y2="1052" class="line-main" />
+
+    <text x="665" y="832" text-anchor="middle" font-size="18" class="txt-en">X1</text>
+    <text x="750" y="832" text-anchor="middle" font-size="18" class="txt-en">X10</text>
+    <text x="835" y="832" text-anchor="middle" font-size="18" class="txt-en">X100</text>
+
+    <line x1="665" y1="845" x2="665" y2="1072" class="line-thin" />
+    <line x1="750" y1="845" x2="750" y2="1072" class="line-thin" />
+    <line x1="835" y1="845" x2="835" y2="1072" class="line-thin" />
+
+    <use href="#matrix-contact" x="750" y="860" />
+    <use href="#matrix-contact" x="835" y="956" />
+    <use href="#matrix-contact" x="707.5" y="1052" />
+    <use href="#matrix-contact" x="792.5" y="1052" />
+  </g>
+
+  
+  <g id="op-panel-conn-unit">
+    <use href="#p-badge" x="1220" y="218" />
+    <text x="1370" y="192" text-anchor="middle" font-size="18" class="txt-en">OPERATOR'S PANEL</text>
+    <text x="1370" y="213" text-anchor="middle" font-size="18" class="txt-en">CONNECTION UNIT</text>
+    <text x="1370" y="236" text-anchor="middle" font-size="18" class="txt-jp">操作盤コネクションユニット</text>
+
+    <rect x="1245" y="248" width="250" height="1142" class="box-rect" />
+    <text x="1265" y="274" font-size="16" class="txt-en">CONNECTOR</text>
+    <text x="1265" y="294" font-size="16" class="txt-jp">コネクタ CMS2</text>
+
+    
+    <use href="#term-screw" x="1065" y="284" />
+    <line x1="1074.5" y1="284" x2="1235" y2="284" class="line-main" />
+    <text x="1145" y="276" text-anchor="middle" font-size="18" class="txt-en">9601</text>
+    <use href="#conn-chevron" x="1235" y="284" />
+    <text x="1256" y="312" font-size="16" class="txt-en">20</text>
+    <line x1="1250" y1="284" x2="1320" y2="284" class="line-main" />
+    <rect x="1320" y="264" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="291" text-anchor="middle" font-size="21" class="txt-mono">X106.4</text>
+
+    
+    <use href="#term-screw" x="1065" y="380" />
+    <line x1="1074.5" y1="380" x2="1235" y2="380" class="line-main" />
+    <text x="1145" y="372" text-anchor="middle" font-size="18" class="txt-en">9596</text>
+    <use href="#conn-chevron" x="1235" y="380" />
+    <text x="1264" y="370" font-size="17" class="txt-en">35</text>
+    <line x1="1250" y1="380" x2="1320" y2="380" class="line-main" />
+    <rect x="1320" y="360" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="387" text-anchor="middle" font-size="21" class="txt-mono">X106.5</text>
+    <text x="1520" y="376" font-size="18" class="txt-en">HANDLE AXIS SELECT ASA</text>
+    <text x="1520" y="399" font-size="18" class="txt-jp">ハンドル軸選択ＡＳＡ</text>
+
+    
+    <use href="#term-screw" x="1065" y="476" />
+    <line x1="1074.5" y1="476" x2="1235" y2="476" class="line-main" />
+    <text x="1145" y="468" text-anchor="middle" font-size="18" class="txt-en">9597</text>
+    <use href="#conn-chevron" x="1235" y="476" />
+    <text x="1264" y="466" font-size="17" class="txt-en">3</text>
+    <line x1="1250" y1="476" x2="1320" y2="476" class="line-main" />
+    <rect x="1320" y="456" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="483" text-anchor="middle" font-size="21" class="txt-mono">X106.6</text>
+    <text x="1520" y="472" font-size="18" class="txt-en">HANDLE AXIS SELECT ASB</text>
+    <text x="1520" y="495" font-size="18" class="txt-jp">ハンドル軸選択ＡＳＢ</text>
+
+    
+    <use href="#term-screw" x="1065" y="572" />
+    <line x1="1074.5" y1="572" x2="1235" y2="572" class="line-main" />
+    <text x="1145" y="564" text-anchor="middle" font-size="18" class="txt-en">9598</text>
+    <use href="#conn-chevron" x="1235" y="572" />
+    <text x="1264" y="562" font-size="17" class="txt-en">21</text>
+    <line x1="1250" y1="572" x2="1320" y2="572" class="line-main" />
+    <rect x="1320" y="552" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="579" text-anchor="middle" font-size="21" class="txt-mono">X106.7</text>
+    <text x="1520" y="568" font-size="18" class="txt-en">HANDLE AXIS SELECT ASC</text>
+    <text x="1520" y="591" font-size="18" class="txt-jp">ハンドル軸選択ＡＳＣ</text>
+
+    
+    <use href="#term-screw" x="1065" y="668" />
+    <line x1="1074.5" y1="668" x2="1235" y2="668" class="line-main" />
+    <text x="1145" y="660" text-anchor="middle" font-size="18" class="txt-en">9601</text>
+    <use href="#conn-chevron" x="1235" y="668" />
+    <text x="1264" y="658" font-size="17" class="txt-en">36</text>
+    <line x1="1250" y1="668" x2="1320" y2="668" class="line-main" />
+    <rect x="1320" y="648" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="675" text-anchor="middle" font-size="21" class="txt-mono">X107.0</text>
+    <text x="1520" y="664" font-size="18" class="txt-en">HANDLE AXIS SELECT INHIBIT</text>
+    <text x="1520" y="687" font-size="18" class="txt-jp">ハンドル軸選択インヒビット</text>
+
+    
+    <use href="#term-screw" x="1065" y="764" />
+    <line x1="1074.5" y1="764" x2="1235" y2="764" class="line-main" />
+    <text x="1145" y="756" text-anchor="middle" font-size="18" class="txt-en">9602</text>
+    <use href="#conn-chevron" x="1235" y="764" />
+    <text x="1264" y="754" font-size="17" class="txt-en">4</text>
+    <line x1="1250" y1="764" x2="1320" y2="764" class="line-main" />
+    <rect x="1320" y="744" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="771" text-anchor="middle" font-size="21" class="txt-mono">X107.1</text>
+    <text x="1520" y="760" font-size="18" class="txt-en">HANDLE ENABLE</text>
+    <text x="1520" y="783" font-size="18" class="txt-jp">ハンドルイネーブル</text>
+
+    
+    <use href="#term-screw" x="1065" y="860" />
+    <line x1="1074.5" y1="860" x2="1235" y2="860" class="line-main" />
+    <text x="1145" y="852" text-anchor="middle" font-size="18" class="txt-en">9603</text>
+    <use href="#conn-chevron" x="1235" y="860" />
+    <text x="1264" y="850" font-size="17" class="txt-en">22</text>
+    <line x1="1250" y1="860" x2="1320" y2="860" class="line-main" />
+    <rect x="1320" y="840" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="867" text-anchor="middle" font-size="21" class="txt-mono">X107.2</text>
+    <text x="1520" y="856" font-size="18" class="txt-en">HANDLE MULTIPLY HM1</text>
+    <text x="1520" y="879" font-size="18" class="txt-jp">ハンドル倍率 ＨＭ１</text>
+
+    
+    <use href="#term-screw" x="1065" y="956" />
+    <line x1="1074.5" y1="956" x2="1235" y2="956" class="line-main" />
+    <text x="1145" y="948" text-anchor="middle" font-size="18" class="txt-en">9604</text>
+    <use href="#conn-chevron" x="1235" y="956" />
+    <text x="1264" y="946" font-size="17" class="txt-en">37</text>
+    <line x1="1250" y1="956" x2="1320" y2="956" class="line-main" />
+    <rect x="1320" y="936" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="963" text-anchor="middle" font-size="21" class="txt-mono">X107.3</text>
+    <text x="1520" y="952" font-size="18" class="txt-en">HANDLE MULTIPLY HM2</text>
+    <text x="1520" y="975" font-size="18" class="txt-jp">ハンドル倍率 ＨＭ２</text>
+
+    
+    <use href="#term-screw" x="1065" y="1052" />
+    <line x1="1074.5" y1="1052" x2="1235" y2="1052" class="line-main" />
+    <text x="1145" y="1044" text-anchor="middle" font-size="18" class="txt-en">9605</text>
+    <use href="#conn-chevron" x="1235" y="1052" />
+    <text x="1264" y="1042" font-size="17" class="txt-en">5</text>
+    <line x1="1250" y1="1052" x2="1320" y2="1052" class="line-main" />
+    <rect x="1320" y="1032" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="1059" text-anchor="middle" font-size="21" class="txt-mono">X107.4</text>
+    <text x="1520" y="1048" font-size="18" class="txt-en">HANDLE MULTIPLY INHIBIT</text>
+    <text x="1520" y="1071" font-size="18" class="txt-jp">ハンドル倍率インヒビット</text>
+
+    
+    <use href="#term-screw" x="1065" y="1148" />
+    <line x1="1074.5" y1="1148" x2="1235" y2="1148" class="line-main" />
+    <text x="1145" y="1140" text-anchor="middle" font-size="18" class="txt-en">9606</text>
+    <use href="#conn-chevron" x="1235" y="1148" />
+    <text x="1264" y="1138" font-size="17" class="txt-en">23</text>
+    <line x1="1250" y1="1148" x2="1320" y2="1148" class="line-main" />
+    <rect x="1320" y="1128" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="1155" text-anchor="middle" font-size="21" class="txt-mono">X107.5</text>
+
+    
+    <use href="#term-screw" x="1065" y="1244" />
+    <line x1="1074.5" y1="1244" x2="1235" y2="1244" class="line-main" />
+    <text x="1145" y="1236" text-anchor="middle" font-size="18" class="txt-en">9607</text>
+    <use href="#conn-chevron" x="1235" y="1244" />
+    <text x="1264" y="1234" font-size="17" class="txt-en">38</text>
+    <line x1="1250" y1="1244" x2="1320" y2="1244" class="line-main" />
+    <rect x="1320" y="1224" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="1251" text-anchor="middle" font-size="21" class="txt-mono">X107.6</text>
+
+    
+    <use href="#term-screw" x="1065" y="1340" />
+    <line x1="1074.5" y1="1340" x2="1235" y2="1340" class="line-main" />
+    <text x="1145" y="1332" text-anchor="middle" font-size="18" class="txt-en">9608</text>
+    <use href="#conn-chevron" x="1235" y="1340" />
+    <text x="1264" y="1330" font-size="17" class="txt-en">6</text>
+    <line x1="1250" y1="1340" x2="1320" y2="1340" class="line-main" />
+    <rect x="1320" y="1320" width="145" height="40" class="box-thin" />
+    <text x="1392.5" y="1347" text-anchor="middle" font-size="21" class="txt-mono">X107.7</text>
+  </g>
+
+  
+  <g id="mpg-section">
+    <use href="#mp-badge" x="325" y="1645" />
+    <text x="382" y="1655" font-size="18" class="txt-en">MANUAL PULSE GENERATOR</text>
+    <text x="382" y="1677" font-size="18" class="txt-jp">手動パルス発生器</text>
+
+    <rect x="342" y="1690" width="238" height="395" class="box-rect" />
+    <text x="372" y="1722" font-size="20" class="txt-en">M.P.G.</text>
+
+    <text x="556" y="1772" text-anchor="end" font-size="18" class="txt-en">0V</text>
+    <text x="556" y="1852" text-anchor="end" font-size="18" class="txt-en">+5V</text>
+    <text x="556" y="1932" text-anchor="end" font-size="18" class="txt-en">A</text>
+    <text x="556" y="2012" text-anchor="end" font-size="18" class="txt-en">B</text>
+
+    <circle cx="580" cy="1765" r="8" class="dot-open" />
+    <circle cx="580" cy="1845" r="8" class="dot-open" />
+    <circle cx="580" cy="1925" r="8" class="dot-open" />
+    <circle cx="580" cy="2005" r="8" class="dot-open" />
+
+    <text x="1245" y="1672" font-size="18" class="txt-en">FS16 MAIN CPU BOARD</text>
+    <text x="1245" y="1695" font-size="18" class="txt-jp">ＦＳ１６ メインＣＰＵボード</text>
+
+    <rect x="1245" y="1710" width="295" height="415" class="box-rect" />
+    <text x="1265" y="1748" font-size="21" class="txt-en">JA3</text>
+
+    <line x1="588" y1="1765" x2="1055" y2="1765" class="line-main" />
+    <use href="#term-screw" x="1065" y="1765" />
+    <text x="1065" y="1748" text-anchor="middle" font-size="18" class="txt-en">H0V</text>
+    <line x1="1074.5" y1="1765" x2="1235" y2="1765" class="line-main" />
+    <use href="#conn-chevron" x="1235" y="1765" />
+    <text x="1260" y="1765" font-size="17" class="txt-en">12</text>
+    <text x="1272" y="1788" font-size="19" class="txt-en">0V</text>
+
+    <line x1="588" y1="1845" x2="1055" y2="1845" class="line-main" />
+    <use href="#term-screw" x="1065" y="1845" />
+    <text x="1065" y="1828" text-anchor="middle" font-size="18" class="txt-en">H5V</text>
+    <line x1="1074.5" y1="1845" x2="1235" y2="1845" class="line-main" />
+    <use href="#conn-chevron" x="1235" y="1845" />
+    <text x="1260" y="1845" font-size="17" class="txt-en">9</text>
+    <text x="1272" y="1868" font-size="19" class="txt-en">+5V</text>
+
+    <line x1="588" y1="1925" x2="1055" y2="1925" class="line-main" />
+    <use href="#term-screw" x="1065" y="1925" />
+    <text x="1065" y="1908" text-anchor="middle" font-size="18" class="txt-en">HA1</text>
+    <line x1="1074.5" y1="1925" x2="1235" y2="1925" class="line-main" />
+    <use href="#conn-chevron" x="1235" y="1925" />
+    <text x="1260" y="1925" font-size="17" class="txt-en">1</text>
+    <text x="1272" y="1948" font-size="19" class="txt-en">HA1</text>
+
+    <polyline points="588,2005 715,2005 752,1905 790,2005 1055,2005" class="line-main" />
+    <use href="#term-screw" x="1065" y="2005" />
+    <text x="1065" y="1988" text-anchor="middle" font-size="18" class="txt-en">HB1</text>
+    <polyline points="1074.5,2005 1142,2005 1158,1905 1175,2005 1235,2005" class="line-main" />
+    <use href="#conn-chevron" x="1235" y="2005" />
+    <text x="1260" y="2005" font-size="17" class="txt-en">2</text>
+    <text x="1272" y="2028" font-size="19" class="txt-en">HB1</text>
+
+    <rect x="632" y="1757" width="14" height="256" rx="7" ry="7" class="line-shield" />
+    <rect x="1012" y="1757" width="14" height="256" rx="7" ry="7" class="line-shield" />
+    <line x1="639" y1="1757" x2="1019" y2="1757" class="line-shield" />
+    <line x1="639" y1="2013" x2="1019" y2="2013" class="line-shield" />
+
+    <rect x="1112" y="1757" width="14" height="256" rx="7" ry="7" class="line-shield" />
+    <rect x="1192" y="1757" width="14" height="256" rx="7" ry="7" class="line-shield" />
+    <line x1="1119" y1="1757" x2="1199" y2="1757" class="line-shield" />
+    <line x1="1119" y1="2013" x2="1199" y2="2013" class="line-shield" />
+
+    <circle cx="1019" cy="2013" r="3.8" class="dot-solid" />
+    <circle cx="1119" cy="2013" r="3.8" class="dot-solid" />
+    <polyline points="1019,2013 1019,2095 1055.5,2095" class="line-thin" />
+    <polyline points="1119,2013 1119,2095 1074.5,2095" class="line-thin" />
+    <use href="#term-screw" x="1065" y="2095" />
+    <text x="1065" y="2078" text-anchor="middle" font-size="18" class="txt-en">HG</text>
+
+    <circle cx="1199" cy="2013" r="3.8" class="dot-solid" />
+    <line x1="1199" y1="2013" x2="1199" y2="2105" class="line-shield" />
+    <line x1="1181" y1="2105" x2="1217" y2="2105" class="line-main" />
+    <line x1="1188" y1="2113" x2="1210" y2="2113" class="line-main" />
+    <line x1="1194" y1="2121" x2="1204" y2="2121" class="line-main" />
+  </g>
+
+  
+  <g id="title-block">
+    <line x1="120" y1="2480" x2="1980" y2="2480" class="border-heavy" />
+    <line x1="120" y1="2528" x2="1980" y2="2528" class="line-thin" />
+    <line x1="120" y1="2576" x2="1980" y2="2576" class="line-thin" />
+    <line x1="120" y1="2624" x2="1980" y2="2624" class="line-main" />
+
+    <text x="135" y="2511" font-size="17" class="txt-en">MARK △:</text>
+    <text x="310" y="2511" font-size="17" class="txt-en">REVISION:</text>
+    <text x="1220" y="2511" font-size="17" class="txt-en">DATE:</text>
+    <text x="1480" y="2511" font-size="17" class="txt-en">SIGN BY:</text>
+
+    <text x="135" y="2559" font-size="17" class="txt-en">MARK △:</text>
+    <text x="310" y="2559" font-size="17" class="txt-en">REVISION:</text>
+    <text x="1220" y="2559" font-size="17" class="txt-en">DATE:</text>
+    <text x="1480" y="2559" font-size="17" class="txt-en">SIGN BY:</text>
+
+    <text x="135" y="2607" font-size="17" class="txt-en">MARK △:</text>
+    <text x="310" y="2607" font-size="17" class="txt-en">REVISION:</text>
+    <text x="1220" y="2607" font-size="17" class="txt-en">DATE:</text>
+    <text x="1480" y="2607" font-size="17" class="txt-en">SIGN BY:</text>
+
+    <line x1="120" y1="2748" x2="1380" y2="2748" class="line-main" />
+    <line x1="350" y1="2624" x2="350" y2="2748" class="line-thin" />
+    <line x1="1380" y1="2624" x2="1380" y2="2870" class="line-main" />
+    <line x1="1730" y1="2624" x2="1730" y2="2870" class="line-main" />
+    <line x1="1845" y1="2624" x2="1845" y2="2870" class="line-main" />
+
+    <text x="138" y="2652" font-size="17" class="txt-en">RUNG NO.</text>
+    <text x="235" y="2712" text-anchor="middle" font-size="30" class="txt-en">GK1～GK13</text>
+
+    <text x="370" y="2652" font-size="17" class="txt-en">PART NAME</text>
+    <text x="530" y="2658" font-size="25" class="txt-en">OPERATOR'S PANEL INPUT(6)</text>
+    <text x="415" y="2718" font-size="32" class="txt-jp">主操作盤入力(６)</text>
+
+    <text x="1400" y="2658" font-size="18" class="txt-en">DRWAING NO.</text>
+    <text x="1555" y="2785" text-anchor="middle" font-size="56" letter-spacing="2" class="txt-en">E1002738</text>
+
+    <text x="1787.5" y="2668" text-anchor="middle" font-size="28" class="txt-en">△</text>
+    <text x="1787.5" y="2785" text-anchor="middle" font-size="52" class="txt-en">01</text>
+
+    <text x="1912.5" y="2662" text-anchor="middle" font-size="18" class="txt-en">PAGE</text>
+    <text x="1912.5" y="2785" text-anchor="middle" font-size="52" class="txt-en">32</text>
+
+    <g transform="translate(385, 2809)">
+      <circle cx="0" cy="0" r="22" fill="#000000" />
+      <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="none" stroke="#FFFFFF" stroke-width="2.5" />
+      <circle cx="0" cy="0" r="6" fill="#FFFFFF" />
+    </g>
+    <text x="430" y="2824" font-size="38" letter-spacing="3" class="txt-en">SHIN NIPPON KOKI CO.,LTD</text>
+  </g>
+</svg>
